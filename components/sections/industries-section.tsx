@@ -69,33 +69,41 @@ export function IndustriesSection() {
     <section className="py-20 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <div className="text-sm text-red-600 font-medium mb-2">INDUSTRIES WE SERVE</div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Shaping the Core of Critical Components</h2>
-          <p className="text-gray-600 max-w-3xl mx-auto">
+          <div className=" flex justify-center">
+          <div className="text-sm border-l-[#cc3f27] border-y-0 border-r-0 px-2 border-[0.2rem] text-black font-bold mb-2">INDUSTRIES WE SERVE</div>
+          </div>
+          
+          <h2 className="text-5xl font-bold text-[#000000] mb-4">Shaping the Core of Critical Components</h2>
+          <p className="text-[#666666] max-w-4xl text-lg mx-auto">
             Shiv Heat tech Bharat Pvt Ltd provides solutions to leading manufacturers across sectors such as:
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-4">
           {industries.map((industry, index) => (
-            <Card key={index} className="border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="p-1">
-                <div className="h-3 bg-gradient-to-r from-red-600 to-orange-500 rounded-t-lg"></div>
-              </div>
-              <CardContent className="p-6">
-                <h3 className="font-bold text-gray-900 mb-4 text-sm whitespace-pre-line">{industry.title}</h3>
-                <div className="mb-6">
+            <Card key={index} className="border py-2 rounded-none border-gray-200 hover:shadow-lg transition-shadow">
+              
+              <CardContent className="px-0">
+                {/* <div className=" flex gap-1 items-center"> */}
+                  {/* <div className="w-1 bg-[#cc3f27]"></div> */}
+                 <h3 className="px-4 m-4 mx-4 font-bold text-[#000000] mb-4 text-[1rem] whitespace-pre-line border-[3px] border-[#cc3f27] border-b-0 border-t-0 border-r-0  leading-5">{industry.title}</h3>
+                {/* </div> */}
+               
+                <div className="mb-6 px-4  ">
                   <Image
                     src={industry.image || "/placeholder.svg"}
                     alt={industry.alt}
                     width={300}
                     height={200}
-                    className="w-full h-48 object-cover rounded"
+                    className="w-full h-48 object-cover"
                   />
                 </div>
-                <p className="text-gray-600 text-sm mb-4 leading-relaxed">{industry.description}</p>
-                <p className="font-medium text-gray-900 text-sm">{industry.question}</p>
-                <p className="text-gray-600 text-sm">{industry.answer}</p>
+                <div className="border-1 relative border-[#666666]">
+                  <div className=" absolute right-0 -top-[3px] w-10 h-[3px] bg-[#cc3f27]"></div>
+                </div>
+                <p className="text-[#444444] px-4 py-4 text-[1rem] mb-4">{industry.description}</p>
+                <p className="font-bold text-lg px-4 py-4 text-[#000000]">{industry.question}</p>
+                <p className="text-[#444444] px-4 pb-4  text-[1rem]">{industry.answer}</p>
               </CardContent>
             </Card>
           ))}

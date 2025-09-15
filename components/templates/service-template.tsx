@@ -1,0 +1,215 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Check, Download, Plus, X } from "lucide-react"
+import Link from "next/link"
+import { useState } from "react"
+
+interface ServiceData {
+  title: string
+  subtitle: string
+  description: string
+  additionalInfo: string
+  processTitle: string
+  processSubtitle: string
+  processDescription: string
+  processDetails: string
+  benefits: string[]
+  conclusion: string
+  industries: string[]
+  faqs: Array<{
+    question: string
+    answer: string
+  }>
+}
+
+interface ServiceTemplateProps {
+  data: ServiceData
+}
+
+export default function ServiceTemplate({ data }: ServiceTemplateProps) {
+    const [openFaq, setOpenFaq] = useState<number | null>(0)
+
+  const services = [
+    { name: "Vacuum Hardening", active: data.title.includes("VACUUM HARDENING"), href: "/services/vacuum-hardening" },
+    { name: "Vacuum Tempering", active: data.title.includes("VACUUM TEMPERING"), href: "/services/vacuum-tempering" },
+    { name: "Stress Relieving", active: data.title.includes("STRESS RELIEVING"), href: "/services/stress-relieving" },
+    { name: "Annealing", active: data.title.includes("ANNEALING"), href: "/services/annealing" },
+  ]
+
+  return (
+    <>
+      {/* Hero Section */}
+      <section className="relative h-96 bg-gradient-to-r from-slate-900 to-slate-700 flex items-center justify-center overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-30"
+          style={{
+            backgroundImage: "url('/images/shivhero.png')",
+          }}
+        />
+        <div className="relative z-10 w-full">
+          <h1 className=" mx-28 font-medium  md:max-w-xl text-left text-[4rem] text-white leading-20  ">{data.title}</h1>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <section className="py-16 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Sidebar */}
+            <div className="lg:col-span-1 space-y-10">
+              {/* Services Menu */}
+              <Card className="p-4 rounded-none border-[#B5B5B5]  
+               shadow-none overflow-hidden">
+                <div className="bg-[#CC3F27] text-white p-6">
+                  <h3 className="text-[2rem] font-medium">Services</h3>
+                </div>
+                <div className="p-0">
+                  {services.map((service, index) => (
+                    <Link
+                      key={index}
+                      href={service.href}
+                      className={`block p-4 border-b border-[#B5B5B5] last:border-b-0 font-medium leading-12 cursor-pointer hover:bg-gray-50 text-2xl ${
+                        service.active
+                          ? "bg-red-50  border-l-4 border-l-red-600 text-red-600 "
+                          : "text-[#444444]"
+                      }`}
+                    >
+                      {service.name}
+                    </Link>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Download Brochure */}
+              <Card className="p-4 shadow-none border-[#b5b5b5] rounded-none overflow-hidden">
+                <div className="bg-[#cc3f27] text-white p-6">
+                  <h3 className="text-[2rem] font-medium">Download Brochure</h3>
+                </div>
+                <div className="p-4">
+                  <p className="text-[#444444] border-b pb-6 border-[#cdcdcd] font-normal tracking-tighter text-2xl mb-4">
+                    Please download our document to see specific data of the service and how we work.
+                  </p>
+                  <Button
+                    variant="outline"
+                    className="w-full border-0 shadow-none justify-start text-[#444444] bg-transparent font-normal text-2xl"
+                  >
+                   
+                    Download Brochure
+                     <Download className="w-6 h-6 mr-2 text-[#CC3F27]" />
+                  </Button>
+                  
+                </div>
+              </Card>
+            </div>
+
+            {/* Main Content */}
+            <div className="lg:col-span-2 space-y-8">
+              {/* Service Image Placeholder */}
+              <div className="w-full h-88 bg-[#D9D9D9]  flex items-center justify-center">
+                <div
+                  className="w-full h-full bg-cover bg-center rounded-lg"
+                  style={{
+                    backgroundImage: "url('/vacuum-hardening-furnace-industrial-equipment.jpg')",
+                  }}
+                />
+              </div>
+
+              {/* Service Title and Description */}
+              <div className="">
+                <h2 className="text-[2.8125rem] font-bold text-[#000000] mb-2">
+                  {data.title
+                    .replace(/VACUUM |STRESS /, "")
+                    .replace(
+                      /HARDENING|TEMPERING|RELIEVING|ANNEALING/,
+                      (match) => match.charAt(0) + match.slice(1).toLowerCase(),
+                    )}
+                </h2>
+                <h3 className="text-[2rem] font-normal text-[#000000] mb-6">{data.subtitle}</h3>
+
+                <p className="text-[#444444] font-normal text-[1rem] leading-relaxed mb-4">{data.description}</p>
+
+                <p className="text-gray-700 leading-relaxed">{data.additionalInfo}</p>
+              </div>
+
+              {/* Process Explanation */}
+              <div>
+                <h2 className="text-[2.8125rem] font-bold text-[#000000] ">{data.processTitle}</h2>
+                <h3 className="text-[2rem] font-normal text-[#000000] mb-4">{data.processSubtitle}</h3>
+
+                <p className="text-[#444444] leading-relaxed mb-4 text-[1rem] ">{data.processDescription}</p>
+
+                <p className="text-[#444444] leading-relaxed  text-[1rem] mb-6">{data.processDetails}</p>
+
+                {/* Benefits List */}
+                <ul className="space-y-3 mb-6">
+                  {data.benefits.map((benefit, index) => (
+                    <li key={index} className="flex items-center gap-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#007E40] " ></div>
+                      <span className="text-[000000] leading-8 text-[1rem]">{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="text-[#444444]  text-[1rem]  leading-relaxed">{data.conclusion}</p>
+              </div>
+
+              {/* Who We Serve */}
+              <div>
+                <h2 className="text-[2.8125rem] font-bold text-[#000000] ">Who We Serve</h2>
+                <p className="text-[#444444] leading-relaxed  text-[1rem]  mb-6">
+                  We work with a wide range of industries, including:
+                </p>
+
+                <ul className="space-y-3">
+                  {data.industries.map((industry, index) => (
+                    <li key={index} className="flex items-center gap-3">
+                      <div className=" w-2.5 h-2.5 rounded-full bg-[#007E40] "></div>
+                      <span className="text-gray-700">{industry}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="text-[2.8125rem] font-bold text-[#000000]  mb-6">
+                  {data.title
+                    .replace(/VACUUM |STRESS /, "")
+                    .replace(
+                      /HARDENING|TEMPERING|RELIEVING|ANNEALING/,
+                      (match) => match.charAt(0) + match.slice(1).toLowerCase(),
+                    )}{" "}
+                  - Frequently Asked Questions (FAQs)
+                </h2>
+
+                <div className="space-y-4">
+                  {data.faqs.map((faq, index) => (
+                    <div key={index} className="border   overflow-hidden">
+                      <button
+                        onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                        className="w-full p-4 text-left bg-[#F6F6F6] hover:bg-gray-100 transition-colors flex items-center justify-between border-t  cursor-pointer "
+                      >
+                        <span className="font-normal text-[1rem] text-[#000000]">{faq.question}</span>
+                        {openFaq === index ? (
+                          <X className="w-5 h-5 text-gray-600 flex-shrink-0" />
+                        ) : (
+                          <Plus className="w-5 h-5 text-gray-600 flex-shrink-0" />
+                        )}
+                      </button>
+                      {openFaq === index && (
+                        <div className="p-4 bg-[#F6F6F6] border-t border-[#B5B5B5]">
+                          <p className="font-normal text-[1rem] text-[#000000]">{faq.answer}</p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

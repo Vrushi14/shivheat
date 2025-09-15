@@ -1,22 +1,77 @@
-import { Button } from "@/components/ui/button"
+"use client"
+import { useState } from "react"
 import { ChevronRight } from "lucide-react"
 import Image from "next/image"
+import { ProductsSection } from "./products-section"
+
+const servicesData = {
+  "Vacuum Hardening": {
+    title: "Vacuum Hardening",
+    subtitle: "High-Precision, Clean Heat Treatment",
+    description: "Enhance wear resistance and dimensional accuracy with our advanced vacuum hardening process. Ideal for high-precision parts, this treatment delivers uniform hardness without oxidation – perfect for aerospace, die, and tool components.",
+    benefits: [
+      "No surface scaling or decarburization",
+      "Minimal distortion, even in complex shapes", 
+      "Ideal for low alloy tool steels"
+    ],
+    image: "/metallic-industrial-components-with-geometric-patt.png"
+  },
+  "Vacuum Tempering": {
+    title: "Vacuum Tempering",
+    subtitle: "Precise Temperature Control for Optimal Properties",
+    description: "Achieve the perfect balance of hardness and toughness with our vacuum tempering services. This controlled heating process reduces brittleness while maintaining strength, ensuring your components meet exact specifications.",
+    benefits: [
+      "Precise temperature uniformity",
+      "Reduced risk of cracking and distortion",
+      "Enhanced mechanical properties"
+    ],
+    image: "/metallic-industrial-components-with-geometric-patt.png"
+  },
+  "Stress Relieving": {
+    title: "Stress Relieving",
+    subtitle: "Eliminate Internal Stress for Better Performance",
+    description: "Remove residual stresses from machining, welding, or forming operations with our stress relieving treatments. This process improves dimensional stability and prevents warping during service.",
+    benefits: [
+      "Improved dimensional stability",
+      "Prevents warping and cracking",
+      "Extended component lifespan"
+    ],
+    image: "/metallic-industrial-components-with-geometric-patt.png"
+  },
+  "Annealing": {
+    title: "Annealing",
+    subtitle: "Softening and Improving Workability",
+    description: "Enhance machinability and formability with our annealing processes. This heat treatment softens metals, relieves stress, and refines grain structure for improved workability and reduced machining forces.",
+    benefits: [
+      "Improved machinability and formability",
+      "Refined grain structure",
+      "Reduced hardness for easier processing"
+    ],
+    image: "/metallic-industrial-components-with-geometric-patt.png"
+  }
+}
 
 export function ServicesSection() {
+  const [activeService, setActiveService] = useState("Vacuum Hardening")
+  const currentService = servicesData[activeService as keyof typeof servicesData]
+
   return (
-    <section className="py-20 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-12">
-          <div>
-            <div className="text-sm text-red-600 font-medium mb-2">OUR SERVICES</div>
-            <h2 className="text-4xl font-bold mb-6 text-gray-900">
+    <>
+    <section className="pt-20 pb-80 bg-[#F3F3F3]">
+      <div className=" container mx-auto px-4">
+        <div className="flex justify-between max-w-5xl items-center">
+          <div className="" >
+            <div className="text-sm border-l-[#cc3f27] border-y-0 border-r-0 px-2 border-[0.15rem] text-black font-bold mb-2">OUR SERVICES</div>
+            <h2 className="text-4xl font-bold mb-6 leading-10 tracking-wide text-gray-900">
               Comprehensive Heat
               <br />
               Treatment Solutions
             </h2>
           </div>
-          <div>
-            <p className="text-gray-600 leading-relaxed">
+          
+          <div className="flex gap-8 items-center " >
+            <div className=" bg-[#CC3F27] w-[0.05rem] h-[3rem] "></div>
+            <p className="text-[#444444] max-w-lg text-lg leading-6 ">
               We offer a full range of metallurgical services designed to enhance durability, strength, and
               metallurgical integrity.
             </p>
@@ -24,54 +79,51 @@ export function ServicesSection() {
         </div>
 
         {/* Service Tabs */}
-        <div className="mt-12">
-          <div className="flex flex-wrap border-b">
-            <button className="px-8 py-4 bg-red-600 text-white font-medium">Vacuum Hardening</button>
-            <button className="px-8 py-4 bg-gray-100 text-gray-700 font-medium hover:bg-gray-200">
-              Vacuum Tempering
-            </button>
-            <button className="px-8 py-4 bg-gray-100 text-gray-700 font-medium hover:bg-gray-200">
-              Stress Relieving
-            </button>
-            <button className="px-8 py-4 bg-gray-100 text-gray-700 font-medium hover:bg-gray-200">Annealing</button>
+        <div className="mt-8 ">
+          <div className="flex flex-wrap gap-16 border-y border-[#666666] ">
+            {Object.keys(servicesData).map((service) => (
+              <button 
+                key={service}
+                onClick={() => setActiveService(service)}
+                className={`px-10 py-6 cursor-pointer text-xl font-medium ${
+                  activeService === service 
+                    ? "bg-[#CC3F27] text-white" 
+                    : "text-black hover:bg-gray-100"
+                } ${service === "Annealing" ? "px-8" : ""}`}
+              >
+                {service}
+              </button>
+            ))}
           </div>
 
           {/* Service Content */}
-          <div className="grid md:grid-cols-2 gap-12 py-12">
+          <div className="grid md:grid-cols-2 items-center gap-12 py-12">
             <div>
-              <h3 className="text-3xl font-bold mb-4 text-gray-900">Vacuum Hardening</h3>
-              <h4 className="text-xl text-gray-600 mb-6">High-Precision, Clean Heat Treatment</h4>
-              <p className="text-gray-600 mb-8 leading-relaxed">
-                Enhance wear resistance and dimensional accuracy with our advanced vacuum hardening process. Ideal for
-                high-precision parts, this treatment delivers uniform hardness without oxidation – perfect for
-                aerospace, die, and tool components.
+              <h3 className="text-4xl font-bold mb-4 text-gray-900">{currentService.title}</h3>
+              <h4 className=" text-black mb-6 text-3xl ">{currentService.subtitle}</h4>
+              <p className="text-[#444444] leading-8 mb-8 text-[1rem]">
+                {currentService.description}
               </p>
 
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-center text-gray-600">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  No surface scaling or decarburization
-                </li>
-                <li className="flex items-center text-gray-600">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  Minimal distortion, even in complex shapes
-                </li>
-                <li className="flex items-center text-gray-600">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  Ideal for low alloy tool steels
-                </li>
+              <ul className="space-y-3 mb-8 leading-10">
+                {currentService.benefits.map((benefit: string, index: number) => (
+                  <li key={index} className="flex items-center text-gray-600">
+                    <div className="w-2.5 h-2.5 bg-[#007E40] rounded-full mr-3"></div>
+                    {benefit}
+                  </li>
+                ))}
               </ul>
 
-              <Button variant="outline" className="border-gray-300 text-gray-700 hover:bg-gray-100 bg-transparent">
+              <button className="border-[#666666] font-medium text-sm flex items-center gap-10  px-8 py-3 border-[0.0825rem] hover:bg-gray-100 bg-transparent text-black ">
                 READ MORE
-                <ChevronRight className="w-4 h-4 ml-2" />
-              </Button>
+                <ChevronRight className="w-4 h-4 " />
+              </button>
             </div>
             <div>
               <Image
-                src="/metallic-industrial-components-with-geometric-patt.png"
+                src={currentService.image}
                 alt="Metal components"
-                width={500}
+                width={600}
                 height={400}
                 className="rounded-lg"
               />
@@ -79,6 +131,12 @@ export function ServicesSection() {
           </div>
         </div>
       </div>
+      
     </section>
+    <div className=" -mt-80">
+      <ProductsSection/>
+    </div>
+    
+    </>
   )
 }

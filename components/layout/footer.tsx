@@ -1,99 +1,111 @@
+"use client";
+
+import { Facebook } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+
 export function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-16">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-3 gap-12">
-          {/* Company Info */}
-          <div>
-            <div className="flex items-center mb-6">
-              <div className="text-2xl font-bold text-red-600">SHIV</div>
-              <div className="ml-2 text-sm text-gray-400">HEAT TECH</div>
-            </div>
-            <p className="text-gray-400 mb-6 leading-relaxed">
-              Shiv Heat tech Bharat Pvt Ltd is a leading provider of precision heat treatment services, serving
-              industries like automotive, aerospace, railways, and heavy engineering. With advanced technology and a
-              commitment to quality, we deliver metallurgical excellence at every stage.
-            </p>
-            <div className="flex gap-4">
-              <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center">
-                <span className="text-xs">f</span>
-              </div>
-              <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center">
-                <span className="text-xs">@</span>
-              </div>
-              <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center">
-                <span className="text-xs">in</span>
-              </div>
-              <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center">
-                <span className="text-xs">yt</span>
-              </div>
-            </div>
+    <footer className="bg-[#0E181E] text-white">
+      <div className="container mx-auto px-6 lg:px-12 py-12 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-[#C2C2C2]   ">
+        {/* Left Section */}
+        <div className="space-y-6 col-span-2  ">
+          {/* Logo */}
+          <div className="flex items-center gap-2">
+            <Image
+              src="/logo-footer.png" // replace with actual logo path
+              alt="Shiv Heat Tech"
+              width={170}
+              height={80}
+              className="object-cover"
+            />
+            
           </div>
 
-          {/* Contact Information */}
-          <div>
-            <h3 className="text-lg font-bold mb-6">CONTACT INFORMATION</h3>
-            <div className="space-y-4">
-              <div>
-                <p className="text-gray-400 mb-2">
-                  Plot No.70, Shed GDC, Manjusar,
-                  <br />
-                  Vadodara - 391775
-                </p>
-              </div>
-              <div>
-                <p className="text-gray-400">+91 81308 71878 / +91 81308 71878</p>
-              </div>
-              <div>
-                <p className="text-gray-400">sales@shivheattech.com</p>
-              </div>
-            </div>
+          {/* Description */}
+          <p className="text-normal text-[1rem] md:max-w-md leading-7">
+            Shiv Heat tech Bharat Pvt Ltd is a leading provider of precision heat
+            treatment services, serving industries like automotive, aerospace,
+            railways, and heavy engineering. With advanced technology and a
+            commitment to quality, we deliver metallurgical excellence at every
+            stage.
+          </p>
+
+          {/* Social Media Icons */}
+          <div className="flex items-center gap-2  text-white">
+            <Link href="#">
+              <img src="/facebook.png" alt="Facebook" className="w-10 h-10 object-cover  " />
+          
+            </Link>
+            <Link href="#">
+              <img src="/instagram.png" alt="Instagram" className="w-10 h-10 object-cover " />
+            </Link>
+            <Link href="#">
+              <img src="/whatsapp.png" alt="Whatsapp" className="w-10 h-10 object-cover" />
+            </Link>
+            <Link href="#">
+              <img src="/youtube.png" alt="Youtube" className="w-10 h-10 object-cover" />
+            </Link>
+            {/* Certifications */}
+          <div className="flex gap-4 ml-8 items-center">
+            <Image
+              src="/eco-friendly.png"
+              alt="ISO Certification"
+              width={50}
+              height={50}
+            />
+            <Image
+              src="/made-in-india.png"
+              alt="Government Logo"
+              width={80}
+              height={50}
+            />
+            <Image
+              src="/msme.png"
+              alt="MSME"
+              width={100}
+              height={50}
+            />
+          </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-bold mb-6">QUICK LINKS</h3>
-            <ul className="space-y-3">
-              <li>
-                <a href="#" className="text-gray-400 hover:text-white">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-400 hover:text-white">
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-400 hover:text-white">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-400 hover:text-white">
-                  Product
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-400 hover:text-white">
-                  Steel Grades
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-400 hover:text-white">
-                  Contact Us
-                </a>
-              </li>
-            </ul>
-          </div>
+          
         </div>
 
-        {/* Bottom Footer */}
-        <div className="border-t border-gray-800 mt-12 pt-8 flex flex-wrap items-center justify-between">
-          <p className="text-gray-400 text-sm">Copyright © 2025 Shiv Heat tech Bharat Pvt Ltd - All Rights Reserved</p>
-          <p className="text-gray-400 text-sm">Design And Developed by Agam Creative</p>
+        {/* Middle Section */}
+        <div className=" mt-20  ">
+          <h3 className="text-white font-bold text-[1rem] mb-8">CONTACT INFORMATION</h3>
+          <p className="text-[1rem] font-normal leading-relaxed">
+            Plot No70, Savli GIDC, Manjusar, <br />
+            Vadodara - 391775
+          </p>
+          <p className="mt-3 text-[1rem] font-normal leading-relaxed">+91 81530 71978 // +91 81530 71978</p>
+          <p className="mt-3 text-[1rem] font-normal leading-relaxed">sales@shivhealthtech.com</p>
+        </div>
+
+        {/* <div className="bg-red-500 h-full w-2"></div> */}
+
+        {/* Right Section */}
+        <div className=" mt-20">
+          <h3 className="text-white font-bold text-[1rem] mb-8">QUICK LINKS</h3>
+          <ul className="space-y-2 text-[1rem] font-normal leading-relaxed ">
+            <li><Link href="/" className="hover:text-white">Home</Link></li>
+            <li><Link href="/about" className="hover:text-white">About Us</Link></li>
+            <li><Link href="/services" className="hover:text-white">Services</Link></li>
+            <li><Link href="/product" className="hover:text-white">Product</Link></li>
+            <li><Link href="/steel-grades" className="hover:text-white">Steel Grades</Link></li>
+            <li><Link href="/contact" className="hover:text-white">Contact Us</Link></li>
+          </ul>
         </div>
       </div>
+
+      {/* Bottom Bar */}
+      <div className="container mx-auto leading-7 px-6 lg:px-12 py-4 flex flex-col md:flex-row justify-between items-center text-xs text-[#ffffff]">
+        <p>
+          Copyright © 2025 Shiv Heat tech Bharat Pvt Ltd. All Rights Reserved
+        </p>
+        <p className="mt-2 md:mt-0">Design and Developed by Agnes Creative</p>
+      </div>
     </footer>
-  )
+  );
 }
