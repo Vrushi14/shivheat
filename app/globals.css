@@ -3,6 +3,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
+
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -114,6 +116,63 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 }
+
+/* keep these two imports at the very top */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* expose a dedicated utility for this family */
+@theme {
+  --font-helvetica: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+}
+
+/* Roman (normal width) — already present: example kept here */
+@font-face{
+  font-family:"Helvetica Neue";
+  src:url("/fonts/Helvetica Neue LT 55 Roman.woff2") format("woff2"),
+      url("/fonts/Helvetica Neue LT 55 Roman.woff") format("woff");
+  font-weight:400;
+  font-style:normal;
+  font-stretch:normal;          /* Roman width */
+  font-display:swap;
+}
+
+/* Extended, regular weight */
+@font-face{
+  font-family:"Helvetica Neue";
+  src:url("/fonts/Helvetica Neue LT 53 Extended.woff2") format("woff2"),
+      url("/fonts/Helvetica Neue LT 53 Extended.woff") format("woff");
+  font-weight:400;
+  font-style:normal;
+  font-stretch:expanded;        /* Extended width */
+  font-display:swap;
+}
+
+/* Extended, medium (if you use it) */
+@font-face{
+  font-family:"Helvetica Neue";
+  src:url("/fonts/Helvetica Neue LT 63 Medium Extended.woff2") format("woff2"),
+      url("/fonts/Helvetica Neue LT 63 Medium Extended.woff") format("woff");
+  font-weight:500;
+  font-style:normal;
+  font-stretch:expanded;
+  font-display:swap;
+}
+
+/* Optional: register any Condensed files you plan to use */
+@font-face{
+  font-family:"Helvetica Neue";
+  src:url("/fonts/Helvetica Neue LT 67 Medium Condensed.woff2") format("woff2"),
+      url("/fonts/Helvetica Neue LT 67 Medium Condensed.woff") format("woff");
+  font-weight:500;
+  font-style:normal;
+  font-stretch:condensed;       /* Condensed width */
+  font-display:swap;
+}
+
+/* keep your color tokens and base layer as-is */
+
 
 /* Helvetica Neue Font Faces */
 @font-face {

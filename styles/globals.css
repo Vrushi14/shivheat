@@ -37,6 +37,43 @@
   font-style: normal;
 }
 
+/* Roman (normal width) */
+@font-face {
+  font-family: 'Helvetica Neue';
+  src:
+    url('/fonts/Helvetica Neue LT 55 Roman.woff2') format('woff2'),
+    url('/fonts/Helvetica Neue LT 55 Roman.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-stretch: normal;            /* normal width */
+  font-display: swap;
+}
+
+/* Extended (expanded width) — regular weight */
+@font-face {
+  font-family: 'Helvetica Neue';
+  src:
+    url('/fonts/Helvetica Neue LT 53 Extended.woff2') format('woff2'),
+    url('/fonts/Helvetica Neue LT 53 Extended.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-stretch: expanded;          /* or extra-expanded if that file is wider */
+  font-display: swap;
+}
+
+/* Optional: Medium Extended (if you have it) */
+@font-face {
+  font-family: 'Helvetica Neue';
+  src:
+    url('/fonts/Helvetica Neue LT 63 Medium Extended.woff2') format('woff2'),
+    url('/fonts/Helvetica Neue LT 63 Medium Extended.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-stretch: expanded;
+  font-display: swap;
+}
+
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -162,3 +199,5 @@
 .font-helvetica-neue {
   font-family: 'Helvetica Neue', Arial, sans-serif;
 }
+
+.font-helvetica-extended { font-stretch: expanded; }   /* use on elements needing Extended */

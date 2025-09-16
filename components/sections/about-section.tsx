@@ -6,14 +6,14 @@ import Link from "next/link"
 export function AboutSection() {
   return (
     <section className="py-20">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-6 ">
-          <div>
+      <div className="container lg:max-w-7xl mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10  ">
+          <div className="bg-[#f5f5f5] border border-[#d9d9d9] " >
             <Image
-              src="/industrial-heat-treatment-equipment-with-circular-.png"
+              src="/about-machine.png"
               alt="Heat treatment equipment"
-              width={550}
-              height={550}
+              width={552}
+              height={552}
               className=""
             />
           </div>

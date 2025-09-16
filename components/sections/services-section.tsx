@@ -14,7 +14,7 @@ const servicesData = {
       "Minimal distortion, even in complex shapes", 
       "Ideal for low alloy tool steels"
     ],
-    image: "/metallic-industrial-components-with-geometric-patt.png"
+    image: "/section-products.png"
   },
   "Vacuum Tempering": {
     title: "Vacuum Tempering",
@@ -25,7 +25,7 @@ const servicesData = {
       "Reduced risk of cracking and distortion",
       "Enhanced mechanical properties"
     ],
-    image: "/metallic-industrial-components-with-geometric-patt.png"
+    image: "/section-products.png"
   },
   "Stress Relieving": {
     title: "Stress Relieving",
@@ -36,7 +36,7 @@ const servicesData = {
       "Prevents warping and cracking",
       "Extended component lifespan"
     ],
-    image: "/metallic-industrial-components-with-geometric-patt.png"
+    image: "/section-products.png"
   },
   "Annealing": {
     title: "Annealing",
@@ -47,7 +47,7 @@ const servicesData = {
       "Refined grain structure",
       "Reduced hardness for easier processing"
     ],
-    image: "/metallic-industrial-components-with-geometric-patt.png"
+    image: "/section-products.png"
   }
 }
 
@@ -58,8 +58,8 @@ export function ServicesSection() {
   return (
     <>
     <section className="pt-20 pb-80 bg-[#F3F3F3]">
-      <div className=" container mx-auto px-4">
-        <div className="flex justify-between max-w-5xl items-center">
+      <div className=" container mx-auto">
+ <div className="flex justify-between max-w-5xl items-center">
           <div className="" >
             <div className="text-sm border-l-[#cc3f27] border-y-0 border-r-0 px-2 border-[0.15rem] text-black font-bold mb-2">OUR SERVICES</div>
             <h2 className="text-4xl font-bold mb-6 leading-10 tracking-wide text-gray-900">
@@ -77,15 +77,36 @@ export function ServicesSection() {
             </p>
           </div>
         </div>
+      </div>
+      <div className=" ">
+        {/* <div className="flex justify-between max-w-5xl items-center">
+          <div className="" >
+            <div className="text-sm border-l-[#cc3f27] border-y-0 border-r-0 px-2 border-[0.15rem] text-black font-bold mb-2">OUR SERVICES</div>
+            <h2 className="text-4xl font-bold mb-6 leading-10 tracking-wide text-gray-900">
+              Comprehensive Heat
+              <br />
+              Treatment Solutions
+            </h2>
+          </div>
+          
+          <div className="flex gap-8 items-center " >
+            <div className=" bg-[#CC3F27] w-[0.05rem] h-[3rem] "></div>
+            <p className="text-[#444444] max-w-lg text-lg leading-6 ">
+              We offer a full range of metallurgical services designed to enhance durability, strength, and
+              metallurgical integrity.
+            </p>
+          </div>
+        </div> */}
 
         {/* Service Tabs */}
         <div className="mt-8 ">
-          <div className="flex flex-wrap gap-16 border-y border-[#666666] ">
-            {Object.keys(servicesData).map((service) => (
+          <div className="flex flex-wrap   gap-16 border-y border-[#666666] ">
+            <div className=" container mx-auto">
+                  {Object.keys(servicesData).map((service) => (
               <button 
                 key={service}
                 onClick={() => setActiveService(service)}
-                className={`px-10 py-6 cursor-pointer text-xl font-medium ${
+                className={`px-10  py-6 cursor-pointer text-xl font-medium ${
                   activeService === service 
                     ? "bg-[#CC3F27] text-white" 
                     : "text-black hover:bg-gray-100"
@@ -94,10 +115,12 @@ export function ServicesSection() {
                 {service}
               </button>
             ))}
+            </div>
+          
           </div>
 
           {/* Service Content */}
-          <div className="grid md:grid-cols-2 items-center gap-12 py-12">
+          <div className="grid md:grid-cols-2 container mx-auto  items-center gap-12 py-12">
             <div>
               <h3 className="text-4xl font-bold mb-4 text-gray-900">{currentService.title}</h3>
               <h4 className=" text-black mb-6 text-3xl ">{currentService.subtitle}</h4>
@@ -123,9 +146,9 @@ export function ServicesSection() {
               <Image
                 src={currentService.image}
                 alt="Metal components"
-                width={600}
-                height={400}
-                className="rounded-lg"
+                width={688}
+                height={570}
+                className="rounded-none"
               />
             </div>
           </div>
