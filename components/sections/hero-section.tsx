@@ -62,9 +62,9 @@ export function HeroSection() {
           >
             PRECISION HEAT,
             <br className="hidden sm:block" />
-            METAL EXCELLENCE
+             &nbsp;METAL EXCELLENCE
             <br className="hidden sm:block" />
-            BEST PERFORMANCE
+            &nbsp;BEST PERFORMANCE
           </h1>
 
           <p

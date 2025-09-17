@@ -171,53 +171,53 @@ export default function AboutPage() {
 
 <section className="bg-white">
   {/* <div className=""> */}
-    <div className="flex lg:flex-row md:flex-col sm:flex-col flex-col items-center lg:gap-10 md:gap-6 sm:gap-4 xs:gap-4">
-      <div className="bg-[#d9d9d9] h-full lg:w-auto md:w-full sm:w-full xs:w-full">
+    <div className="flex lg:flex-row md:flex-col sm:flex-col flex-col items-center lg:gap-10 md:gap-6 sm:gap-4 gap-4">
+      <div className="bg-[#d9d9d9] h-full lg:w-auto md:w-full sm:w-full w-full sm:m-0 m-4">
         <img 
-          src="/about-machinge.png" 
+          src="/about-machine.png"
           alt="about us" 
-          className="w-[736px] lg:w-[736px] md:w-full sm:w-full xs:w-full h-[600px] lg:h-[600px] md:h-[400px] sm:h-[300px] xs:h-[250px] object-cover" 
+          className="w-full lg:w-[736px] md:w-full sm:w-full lg:h-[600px] md:h-[400px] sm:h-[300px]  h-[250px] object-cover" 
         />
       </div>
-      <div className="mt-5 lg:mt-5 md:mt-0 sm:mt-0 xs:mt-0 col-span-1 lg:px-0 md:px-8 sm:px-6 xs:px-4">
-        <h2 className="text-[1.3rem] lg:text-[45px] md:text-[36px] sm:text-[28px] xs:text-[24px] font-helvetica font-bold text-[#000000] lg:text-left md:text-center sm:text-center xs:text-center">
+      <div className=" lg:mt-5 md:mt-0 sm:mt-0 mt-0 col-span-1 lg:px-0 md:px-8 sm:px-6 px-4">
+        <h2 className="text-[1.3rem] lg:text-[45px] md:text-[36px] sm:text-[28px]  font-helvetica font-bold text-[#000000] lg:text-left md:text-center sm:text-center text-center">
           Shiv Heat-Tech (Bharat) Pvt Ltd
         </h2>
-        <p className="text-lg lg:text-[32px] md:text-[24px] sm:text-[20px] xs:text-[18px] leading-[2rem] lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] xs:leading-[1.4rem] max-w-2xl lg:max-w-2xl md:max-w-none sm:max-w-none xs:max-w-none font-helvetica font-light tracking-wide text-[#000000] font-helvetica-neue lg:text-left md:text-center sm:text-center xs:text-center">
+        <p className="text-lg lg:text-[32px] md:text-[24px] sm:text-[20px] text-[18px] lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] leading-[1.4rem]  lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none font-helvetica font-light tracking-wide text-[#000000] font-helvetica-neue lg:text-left md:text-center sm:text-center text-center">
           "Innovative Solutions in Vacuum Heat Treatment Technology"
         </p>
-        <div className="space-y-4 leading-[2rem] lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] xs:leading-[1.4rem] mt-4  lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] text-[#444444] font-helvetica">
-          <p className=" lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:text-left md:text-justify sm:text-justify xs:text-justify">
+        <div className="space-y-4 lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] leading-[1.4rem] mt-4  lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] text-[#444444] font-helvetica">
+          <p className=" lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:text-left md:text-justify sm:text-justify text-justify">
             Nestled in the industrial hub of Vadodara, Gujarat, Shiv Heat-Tech (Bharat) Pvt Ltd stands as a
             trailblazer in the Vacuum Heat Treatment Industry. With an unwavering focus on quality and innovation,
             we adhere strictly to international standards and robust testing protocols, delivering services that
             redefine excellence.
           </p>
-          <p className=" lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:text-left md:text-justify sm:text-justify xs:text-justify">
+          <p className=" lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:text-left md:text-justify sm:text-justify text-justify">
             Operated by a highly trained team, our infrastructure enables us to meet diverse customer needs with
             precision and efficiency. Vacuum Heat Treatment technology plays a pivotal role in our operations,
             ensuring the highest standards of quality and performance across all applications.
           </p>
         </div>
         <div className="mt-4">
-          <p className="font-medium text-[#000000] text-[1rem] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] xs:text-[0.85rem] lg:text-left md:text-center sm:text-center text-center">
+          <p className="font-medium text-[#000000]  lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] lg:text-left md:text-center sm:text-center text-center">
             Our State-of-the-Art Infrastructure includes:
           </p>
-          <div className="py-4 flex flex-wrap lg:flex-row md:flex-col sm:flex-col xs:flex-col lg:gap-8 md:gap-4 sm:gap-3 gap-3 max-w-2xl lg:max-w-2xl md:max-w-none sm:max-w-none xs:max-w-none  lg:items-center md:items-start sm:items-start items-start">
+          <div className="py-4 flex flex-wrap lg:flex-row md:flex-col sm:flex-col flex-col lg:gap-8 md:gap-4 sm:gap-3 gap-3  lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none  lg:items-center md:items-start sm:items-start items-start">
             <div className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full w-full">
               <div className="w-[3px]  lg:h-8 md:h-6 sm:h-6 h-6 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
               <span className="text-[#444444] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] font-light leading-tight">
                 Energy-efficient, eco-friendly vacuum furnaces
               </span>
             </div>
-            <div className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full xs:w-full">
+            <div className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full w-full">
               <div className="w-[3px] lg:h-8 md:h-6 sm:h-6 h-6 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
               <span className="text-[#444444] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] font-light leading-tight">
                 Advanced automation systems
               </span>
             </div>
-            <div className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full xs:w-full">
-              <div className="w-[3px] h-8 lg:h-8 md:h-6 sm:h-6 xs:h-6 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
+            <div className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full w-full">
+              <div className="w-[3px] lg:h-8 md:h-6 sm:h-6 h-6 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
               <span className="text-[#444444] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] font-light leading-tight">
                 Imported high-performance equipment
               </span>
@@ -292,10 +292,10 @@ export default function AboutPage() {
       </section> */}
       <section className=" lg:py-20 md:py-16 sm:py-12 py-8 bg-[#f3f3f3]">
   <div className="container mx-auto  lg:px-4 md:px-6 sm:px-8 px-4">
-    <div className="grid lg:grid-cols-2 md:grid-cols-1 sm:grid-cols-1 grid-cols-1 lg:gap-0 md:gap-8 sm:gap-6 gap-4 items-start lg:items-start md:items-center sm:items-center xs:items-center">
+    <div className="grid lg:grid-cols-2 md:grid-cols-1 sm:grid-cols-1 grid-cols-1 lg:gap-0 md:gap-8 sm:gap-6 gap-4 lg:items-start md:items-center sm:items-center items-center">
       <div className="bg-[#d9d9d9] lg:h-[478px] lg:w-[478px] md:h-[400px] md:w-[400px] sm:h-[300px] sm:w-[300px] h-[250px] w-[250px] lg:mx-0 md:mx-auto sm:mx-auto mx-auto"></div>
 
-      <div className=" lg:px-4 md:px-0 sm:px-0 px-0 mt-10 lg:mt-10 md:mt-0 sm:mt-0 xs:mt-0 lg:text-left md:text-center sm:text-center xs:text-center">
+      <div className=" lg:px-4 md:px-0 sm:px-0 px-0  lg:mt-10 md:mt-0 sm:mt-0 mt-0 lg:text-left md:text-center sm:text-center text-center">
         <h3 className=" lg:text-[2rem] md:text-[1.75rem] sm:text-[1.5rem] text-[1.25rem] font-bold text-[#000000] font-helvetica-neue">
           Jay Prakash Mishra
         </h3>
