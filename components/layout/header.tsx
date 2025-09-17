@@ -105,16 +105,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   const linkClasses = (href: string) =>
     pathname === href
-      ? "py-2 border-t-4 border-[#cc3f27] text-[#cc3f27] hover:text-[#c0392b] block"
-      : "py-2 hover:text-[#c0392b] block";
+      ? "lg:py-3 py-2 border-t-4 border-[#cc3f27] text-[#cc3f27] hover:text-[#c0392b] block"
+      : "lg:py-4 py-2 hover:text-[#c0392b] block";
+
+  const services = [
+    { name: "Annealing", href: "/services/annealing" },
+    { name: "Stress Relieving", href: "/services/stress-relieving" },
+    { name: "Vacuum Hardening", href: "/services/vacuum-hardening" },
+    { name: "Vacuum Tempering", href: "/services/vacuum-tempering" }
+  ];
 
   return (
     <header className="border-b border-[#c2c2c2]">
@@ -171,16 +179,42 @@ export function Header() {
       {/* Bottom Nav */}
       <div className="hidden md:flex justify-between border-t border-[#c2c2c2]">
         {/* Nav Links */}
-        <nav className="flex flex-1 ml-12 lg:ml-24 gap-6 lg:gap-12 text-[0.9rem] lg:text-[1rem] font-medium text-black uppercase">
+        <nav className="flex  flex-1 ml-12 lg:ml-24 gap-6 lg:gap-12 text-[0.9rem] lg:text-[1rem] font-medium text-black uppercase">
           <Link href="/" className={linkClasses("/")}>
             Home
           </Link>
           <Link href="/about" className={linkClasses("/about")}>
             About Us
           </Link>
-          <Link href="/services" className={linkClasses("/services")}>
-            Services
-          </Link>
+          
+          {/* Services with Dropdown */}
+          <div 
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <Link href="/services" className={linkClasses("/services")}>
+              Services
+            </Link>
+            
+            {/* Dropdown Menu */}
+            <div className={`absolute top-full left-0 mt-0 w-56 bg-white border border-[#c2c2c2] shadow-lg transform transition-all duration-300 ease-in-out z-50 ${
+              servicesOpen 
+                ? 'opacity-100 translate-y-0 visible' 
+                : 'opacity-0 -translate-y-2 invisible'
+            }`}>
+              {services.map((service) => (
+                <Link
+                  key={service.href}
+                  href={service.href}
+                  className="block px-6 py-3 text-sm font-medium text-black hover:bg-[#f8f8f8] hover:text-[#cc3f27] transition-colors duration-200 border-b border-[#f0f0f0] last:border-b-0"
+                >
+                  {service.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+          
           <Link href="/products" className={linkClasses("/products")}>
             Product
           </Link>
@@ -198,7 +232,7 @@ export function Header() {
             href="/quote"
             className="bg-[#c0392b] text-white text-[0.9rem] lg:text-[1rem] font-bold px-6 lg:px-8 py-4 lg:py-5 uppercase tracking-wide flex items-center gap-1 hover:bg-[#a93226]"
           >
-            Request a Quote ↗
+            Request a Quote <span><ArrowUpRight className="w-5 h-5 ml-2" /></span>
           </Link>
         </div>
       </div>
@@ -230,7 +264,7 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
               className="mt-4 bg-[#c0392b] text-white text-[0.9rem] font-bold px-6 py-3 uppercase tracking-wide flex items-center gap-1 hover:bg-[#a93226]"
             >
-              Request a Quote ↗
+              Request a Quote <span><ArrowUpRight className="w-5 h-5 ml-2" /></span>
             </Link>
           </nav>
         </div>
