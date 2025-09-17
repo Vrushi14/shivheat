@@ -137,7 +137,7 @@ export function Header() {
             height={79}
             className="object-cover"
           /> */}
-          <img src="/logo-header.png" alt="Shiv Heat Tech" className="w-[183px] h-[79px] object-fill" />
+          <img src="/logo-header.png" alt="Shiv Heat Tech" className="md:w-[183px] md:h-[79px] w-[120px] h-[55px] object-contain" />
         </div>
 
         {/* Contact Info */}
