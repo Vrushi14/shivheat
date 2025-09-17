@@ -43,7 +43,7 @@
 //   );
 // }
 
-import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export function HeroSection() {
   return (

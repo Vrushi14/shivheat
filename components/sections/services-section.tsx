@@ -273,7 +273,7 @@ export function ServicesSection() {
 
         {/* Service Content */}
         <div className="grid md:grid-cols-2 container mx-auto  items-center gap-8 sm:gap-12 py-12">
-          <div className=" max-w-none px-0 mx-0">
+          <div className=" md:max-w-none md:px-0 md:mx-0 px-4 ">
             <h3 className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4 text-gray-900">
               {currentService.title}
             </h3>

@@ -130,13 +130,14 @@ export function Header() {
       <div className="flex  lg:flex-row items-center justify-between mx-auto px-4 lg:px-12">
         {/* Logo */}
         <div className="flex items-center border-r lg:border-r border-[#c2c2c2] px-6 lg:px-10 py-4">
-          <Image
+          {/* <Image
             src="/logo-header.png"
             alt="Shiv Heat Tech"
-            width={160}
-            height={70}
-            className="object-contain"
-          />
+            width={183}
+            height={79}
+            className="object-cover"
+          /> */}
+          <img src="/logo-header.png" alt="Shiv Heat Tech" className="w-[183px] h-[79px] object-fill" />
         </div>
 
         {/* Contact Info */}
