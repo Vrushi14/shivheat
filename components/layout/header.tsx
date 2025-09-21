@@ -43,7 +43,7 @@ export function Header() {
         <div className="hidden md:flex flex-1 justify-end gap-8 lg:gap-14 px-6 lg:px-20 py-4 text-sm lg:text-[0.9375rem] text-[#000000]">
           <div className="flex items-center gap-2 lg:gap-4">
             <Image
-              src="/calling.png"
+              src="/Calling.png"
               alt="call"
               width={20}
               height={20}
@@ -53,7 +53,7 @@ export function Header() {
           </div>
           <div className="flex items-center gap-2 lg:gap-4">
             <Image
-              src="/message.png"
+              src="/Message.png"
               alt="email"
               width={20}
               height={20}
@@ -63,7 +63,7 @@ export function Header() {
           </div>
           <div className="flex items-center gap-2 lg:gap-4">
             <Image
-              src="/location.png"
+              src="/Location.png"
               alt="map"
               width={20}
               height={20}
