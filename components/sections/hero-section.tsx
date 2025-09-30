@@ -28,7 +28,7 @@
 //               <span>
 //                 <ChevronRight className="w-4 h-4" />
 //               </span>
-              
+
 //             </button>
 //             <button
 //               className=" bg-white flex justify-between text-center items-center gap-4 font-bold rounded-[0rem] text-[#cc3f27] px-4 py-4 font-helvetica-neue text-[0.875rem] "
@@ -43,57 +43,122 @@
 //   );
 // }
 
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 
 export function HeroSection() {
   return (
-    <section
-      className="relative h-[600px] bg-cover bg-center"
+    <motion.section
+      className="relative h-[600px] bg-cover bg-center z-10"
       style={{ backgroundImage: "url(/images/shivhero.png)" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1 }}
     >
       <div className="absolute inset-0"></div>
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-4">
-        <div className="text-white ">
-          <h1
+        <motion.div
+          className="text-white"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          <motion.h1
             className="font-helvetica font-medium leading-tight 
                         md:text-left text-center
                        text-3xl sm:text-4xl md:text-5xl lg:text-[4rem] 
                        md:leading-[3.5rem] lg:leading-[4.5rem]"
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
           >
-            PRECISION HEAT,
+            <motion.span
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.7 }}
+            >
+              PRECISION HEAT,
+            </motion.span>
             <br className="hidden sm:block" />
-             &nbsp;METAL EXCELLENCE
+            <motion.span
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.9 }}
+            >
+              METAL EXCELLENCE
+            </motion.span>
             <br className="hidden sm:block" />
-            &nbsp;BEST PERFORMANCE
-          </h1>
+            <motion.span
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 1.1 }}
+            >
+              BEST PERFORMANCE
+            </motion.span>
+          </motion.h1>
 
-          <p
+          <motion.p
             className="mt-4 text-[#ffffff] font-helvetica font-stretch-normal
                        text-base sm:text-lg md:text-xl lg:text-[1.5rem]
                        text-center md:text-left"
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 1.3 }}
           >
             Delivering advanced heat treatment solutions engineered
             <br className="hidden md:block" />
             for strength, consistency, and reliability.
-          </p>
+          </motion.p>
 
-          <div
+          <motion.div
             className="mt-6 flex flex-col sm:flex-row gap-4 sm:gap-7
                        justify-center md:justify-start"
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 1.5 }}
           >
-            <button className="bg-[#CC3F27] flex justify-center items-center gap-4 font-bold rounded-[0rem] text-white px-6 py-4 font-helvetica-neue text-sm sm:text-[0.875rem]">
+            <motion.button
+              className="bg-[#CC3F27] flex justify-center items-center gap-4 font-bold rounded-[0rem] text-white px-6 py-4 font-helvetica-neue text-sm sm:text-[0.875rem]"
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+            >
               Explore Our Services
-              <span>
+              <motion.span
+                animate={{ x: [0, 3, 0] }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
                 <ArrowUpRight className="w-5 h-5" />
-              </span>
-            </button>
-            <button className="bg-white flex justify-center items-center gap-4 font-bold rounded-[0rem] text-[#cc3f27] px-6 py-4 font-helvetica-neue text-sm sm:text-[0.875rem]">
+              </motion.span>
+            </motion.button>
+            <motion.button
+              className="bg-white flex justify-center items-center gap-4 font-bold rounded-[0rem] text-[#cc3f27] px-6 py-4 font-helvetica-neue text-sm sm:text-[0.875rem]"
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+            >
               Get In Touch
-              <ArrowUpRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
+              <motion.span
+                animate={{ x: [0, 3, 0] }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.3,
+                }}
+              >
+                <ArrowUpRight className="w-5 h-5" />
+              </motion.span>
+            </motion.button>
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

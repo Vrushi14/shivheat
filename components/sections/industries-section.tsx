@@ -113,8 +113,11 @@
 //   )
 // }
 
+"use client";
+
 import { Card, CardContent } from "@/components/ui/card"
 import Image from "next/image"
+import { motion } from "framer-motion"
 
 const industries = [
   {
@@ -181,72 +184,143 @@ const industries = [
 
 export function IndustriesSection() {
   return (
-    <section className="py-16 sm:py-20 bg-white">
+    <motion.section 
+      className="py-16 sm:py-20 bg-white"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true, margin: "-100px" }}
+    >
       <div className="container mx-auto px-4">
         {/* Heading */}
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="flex justify-center">
+        <motion.div 
+          className="text-center mb-12 sm:mb-16"
+          initial={{ y: 50, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+        >
+          <motion.div 
+            className="flex justify-center"
+            initial={{ scale: 0.8, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            viewport={{ once: true }}
+          >
             <div className="text-xs sm:text-sm border-l-[#cc3f27] border-y-0 border-r-0 px-2 border-[0.2rem] text-black font-bold mb-2">
               INDUSTRIES WE SERVE
             </div>
-          </div>
+          </motion.div>
 
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#000000] mb-4 leading-snug">
+          <motion.h2 
+            className="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#000000] mb-4 leading-snug"
+            initial={{ y: 30, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            viewport={{ once: true }}
+          >
             Shaping the Core of Critical Components
-          </h2>
-          <p className="text-[#666666] max-w-2xl sm:max-w-4xl text-sm sm:text-lg mx-auto">
+          </motion.h2>
+          <motion.p 
+            className="text-[#666666] max-w-2xl sm:max-w-4xl text-sm sm:text-lg mx-auto"
+            initial={{ y: 20, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            viewport={{ once: true }}
+          >
             Shiv Heat tech Bharat Pvt Ltd provides solutions to leading
             manufacturers across sectors such as:
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <motion.div 
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
+          initial={{ y: 50, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          viewport={{ once: true }}
+        >
           {industries.map((industry, index) => (
-            <Card
+            <motion.div
               key={index}
-              className="border py-4  rounded-none border-gray-200 hover:shadow-lg transition-shadow"
+              initial={{ y: 50, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -10, scale: 1.02 }}
             >
-              <CardContent className="px-0">
-                <h3 className="px-4 m-4 sm:m-6 font-bold text-[#000000] mb-4 text-sm sm:text-base lg:text-[1rem] whitespace-pre-line border-l-[3px] border-[#cc3f27] leading-5">
-                  {industry.title}
-                </h3>
+              <Card className="border py-4 rounded-none border-gray-200 hover:shadow-lg transition-all duration-300 h-full">
+                <CardContent className="px-0 h-full flex flex-col">
+                  <motion.h3 
+                    className="px-4 m-4 sm:m-6 font-bold text-[#000000] mb-4 text-sm sm:text-base lg:text-[1rem] whitespace-pre-line border-l-[3px] border-[#cc3f27] leading-5"
+                    initial={{ x: -20, opacity: 0 }}
+                    whileInView={{ x: 0, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    {industry.title}
+                  </motion.h3>
 
-                <div className="my-4 sm:my-6 px-4 sm:px-6">
-                  <Image
-                    src={industry.image || "/placeholder.svg"}
-                    alt={industry.alt}
-                    width={407}
-                    height={213}
-                    className="w-full h-40 sm:h-48 md:h-52 lg:h-56 object-cover"
-                  />
-                </div>
+                  <motion.div 
+                    className="my-4 sm:my-6 px-4 sm:px-6"
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.9 + index * 0.1 }}
+                    viewport={{ once: true }}
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <Image
+                      src={industry.image || "/placeholder.svg"}
+                      alt={industry.alt}
+                      width={407}
+                      height={213}
+                      className="w-full h-40 sm:h-48 md:h-52 lg:h-56 object-cover transition-transform duration-300"
+                    />
+                  </motion.div>
 
-                <div className="border-1 relative border-[#666666]">
-                  <div className="absolute right-0 -top-[3px] w-10 h-[3px] bg-[#cc3f27]"></div>
-                </div>
-<div className=" flex flex-col gap-2">
-  <div className=" min-h-0 lg:min-h-[160px]  " >
-<p className="text-[#444444] mt-4 px-4 sm:px-6 py-2 text-sm sm:text-base mb-4">
-                  {industry.description}
-                </p>
-  </div>
-<div>
- <p className="font-bold text-base sm:text-lg px-4 sm:px-6  text-[#000000]">
-                  {industry.question}
-                </p>
-                <p className="text-[#444444] px-4 sm:px-6 pb-4 text-sm sm:text-base">
-                  {industry.answer}
-                </p>
-</div>
-               
-</div>
-                
-              </CardContent>
-            </Card>
+                  <motion.div 
+                    className="border-1 relative border-[#666666]"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    transition={{ duration: 0.5, delay: 1 + index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <div className="absolute right-0 -top-[3px] w-10 h-[3px] bg-[#cc3f27]"></div>
+                  </motion.div>
+
+                  <div className="flex flex-col gap-2 flex-grow">
+                    <motion.div 
+                      className="min-h-0 lg:min-h-[160px]"
+                      initial={{ y: 20, opacity: 0 }}
+                      whileInView={{ y: 0, opacity: 1 }}
+                      transition={{ duration: 0.5, delay: 1.1 + index * 0.1 }}
+                      viewport={{ once: true }}
+                    >
+                      <p className="text-[#444444] mt-4 px-4 sm:px-6 py-2 text-sm sm:text-base mb-4">
+                        {industry.description}
+                      </p>
+                    </motion.div>
+                    <motion.div
+                      initial={{ y: 20, opacity: 0 }}
+                      whileInView={{ y: 0, opacity: 1 }}
+                      transition={{ duration: 0.5, delay: 1.2 + index * 0.1 }}
+                      viewport={{ once: true }}
+                    >
+                      <p className="font-bold text-base sm:text-lg px-4 sm:px-6 text-[#000000]">
+                        {industry.question}
+                      </p>
+                      <p className="text-[#444444] px-4 sm:px-6 pb-4 text-sm sm:text-base">
+                        {industry.answer}
+                      </p>
+                    </motion.div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   )
 }

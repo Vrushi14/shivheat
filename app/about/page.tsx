@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { motion } from "framer-motion";
 
 // Simple, dependency-free carousel
 function InfrastructureCarousel() {
@@ -22,9 +23,15 @@ function InfrastructureCarousel() {
   const next = () => setIndex((i) => (i + 1) % slides.length);
 
   return (
-    <div className="relative w-full max-w-6xl mx-auto">
-      <div className="overflow-hidden bg-[#f3f3f3]">
-        <div
+    <motion.div 
+      className="relative w-full max-w-6xl mx-auto"
+      initial={{ scale: 0.9, opacity: 0 }}
+      whileInView={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+    >
+      <div className="overflow-hidden bg-[#f3f3f3] rounded-lg">
+        <motion.div
           className="flex transition-transform duration-500 ease-out"
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
@@ -33,44 +40,52 @@ function InfrastructureCarousel() {
               <img
                 src={src}
                 alt={`Infrastructure ${i + 1}`}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
               />
             </div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {/* Left/Right controls */}
-      <button
+      <motion.button
         aria-label="Previous slide"
         onClick={prev}
         className="absolute left-3 cursor-pointer top-1/2 -translate-y-1/2 grid place-items-center h-9 w-9 border border-[#666666] shadow-sm bg-white"
+        whileHover={{ scale: 1.1, backgroundColor: "#f9fafb" }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ duration: 0.2 }}
       >
         <ChevronLeft className="h-5 w-5 text-[#cc3f27]" />
-      </button>
-      <button
+      </motion.button>
+      <motion.button
         aria-label="Next slide"
         onClick={next}
         className="absolute right-3 cursor-pointer top-1/2 -translate-y-1/2 grid place-items-center h-9 w-9 border border-[#666666] shadow-sm bg-white"
+        whileHover={{ scale: 1.1, backgroundColor: "#f9fafb" }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ duration: 0.2 }}
       >
         <ChevronRight className="h-5 w-5 text-[#cc3f27]" />
-      </button>
+      </motion.button>
 
       {/* Dots */}
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
         {slides.map((_, i) => (
-          <span
+          <motion.span
             key={i}
             aria-label={`Go to slide ${i + 1}`}
             onClick={() => setIndex(i)}
             className={[
-              "h-2.5 w-2.5 rounded-full cursor-pointer",
+              "h-2.5 w-2.5 rounded-full cursor-pointer transition-colors duration-200",
               i === index ? "bg-neutral-800" : "bg-neutral-300 hover:bg-neutral-400",
             ].join(" ")}
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.9 }}
           />
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -79,155 +94,138 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white">
       <Header />
 
-      {/* <section className="relative h-96 bg-gradient-to-r from-slate-900 to-blue-900 flex items-center justify-start px-20 ">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{
-            backgroundImage: "url('/images/shivhero.png')",
-          }}
-        />
-        <div className="relative z-10">
-          <h1 className="text-6xl font-normal text-left leading-[4.5rem] tracking-tight  font-helvetica-neue text-white ">ABOUT US</h1>
-        </div>
-      </section>
 
-      <section className=" bg-white">
-        <div className=" ">
-          <div className="flex items-center gap-10">
-             <div className="bg-[#d9d9d9]  h-full ">
-              <img src="/about-machine.png" alt="about us" className="w-[736px] h-[600px] object-cover " />
-             </div>
-
-
-            <div className=" mt-5 col-span-1   ">
-              <h2 className="text-[45px] font-helvetica  font-bold text-[#000000]">Shiv Heat-Tech (Bharat) Pvt Ltd</h2>
-              <p className="text-[32px] leading-[2rem] max-w-2xl font-helvetica font-light tracking-wide  text-[#000000] font-helvetica-neue">
-                "Innovative Solutions in Vacuum Heat Treatment Technology"
-              </p>
-
-              <div className="space-y-4   leading-[2rem] mt-4 text-[1rem] text-[#444444] font-helvetica">
-                <p className=" max-w-2xl">
-                  Nestled in the industrial hub of Vadodara, Gujarat, Shiv Heat-Tech (Bharat) Pvt Ltd stands as a
-                  trailblazer in the Vacuum Heat Treatment Industry. With an unwavering focus on quality and innovation,
-                  we adhere strictly to international standards and robust testing protocols, delivering services that
-                  redefine excellence.
-                </p>
-
-                <p className=" max-w-2xl ">
-                  Operated by a highly trained team, our infrastructure enables us to meet diverse customer needs with
-                  precision and efficiency. Vacuum Heat Treatment technology plays a pivotal role in our operations,
-                  ensuring the highest standards of quality and performance across all applications.
-                </p>
-              </div>
-
-              <div className="mt-4">
-                <p className="font-medium text-[#000000] text-[1rem]">Our State-of-the-Art Infrastructure includes:</p>
-                <div className=" py-4 flex gap-8 max-w-2xl items-center ">
-                  <div className="flex items-start gap-3">
-                    <div className="w-[3px] h-8 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
-                    <span className="text-[#444444] text-[1rem] font-light  leading-tight ">Energy-efficient, eco-friendly vacuum furnaces</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="w-[3px] h-8 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
-                    <span className="text-[#444444] text-[1rem] font-light leading-tight ">Advanced automation systems</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="w-[3px] h-8 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
-                    <span className="text-[#444444] text-[1rem] font-light  leading-tight ">Imported high-performance equipment</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-           
-          </div>
-        </div>
-      </section> */}
-
-      {/* <section className="relative md:h-96 sm:h-80 h-72 bg-gradient-to-r from-slate-900 to-blue-900 flex items-center justify-start md:px-20 sm:px-8 px-4"> 
-  <div
-    className="absolute inset-0 bg-cover bg-center opacity-30"
-    style={{
-      backgroundImage: "url('/images/shivhero.png')",
-    }}
-  />
-  <div className="relative z-10">
-    <h1 className="md:text-6xl sm:text-4xl text-3xl font-normal text-left md:leading-[4.5rem] sm:leading-[3rem] leading-[2.5rem] tracking-tight font-helvetica-neue text-white">ABOUT US</h1>
-  </div>
-</section> */}
-
-   <section className="relative h-60 md:h-80 lg:h-96 bg-slate-900 flex items-center justify-center">
+   <motion.section 
+        className="relative h-60 md:h-80 lg:h-96 bg-slate-900 flex items-center justify-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+      >
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/images/shivhero.png')" }}
         />
         <div className="absolute inset-0 bg-slate-900/60" />
-        <div className="relative container lg:max-w-[90rem] z-10 w-full px-4 md:px-8">
+        <motion.div 
+          className="relative container lg:max-w-[90rem] z-10 w-full px-4 md:px-8"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
           <h1 className="font-medium text-left text-3xl md:text-5xl lg:text-[4rem] text-white leading-tight lg:leading-[5rem]">
             ABOUT US
           </h1>
-        </div>
-      </section>
+        </motion.div>
+      </motion.section>
 
-<section className="bg-white">
-  {/* <div className=""> */}
+<motion.section 
+        className="bg-white"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
     <div className="flex lg:flex-row md:flex-col sm:flex-col flex-col items-center lg:gap-10 md:gap-6 sm:gap-4 gap-4">
-      <div className="bg-[#d9d9d9] h-full lg:w-auto md:w-full sm:w-full w-full sm:m-0 m-4">
+      <motion.div 
+        className="bg-[#d9d9d9] h-full lg:w-auto md:w-full sm:w-full w-full sm:m-0 m-4 overflow-hidden"
+        initial={{ x: -50, opacity: 0 }}
+        whileInView={{ x: 0, opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        viewport={{ once: true }}
+        whileHover={{ scale: 1.02 }}
+      >
         <img 
           src="/about-machine.png"
           alt="about us" 
-          className="w-full lg:w-[736px] md:w-full sm:w-full lg:h-[600px] md:h-[400px] sm:h-[300px]  h-[250px] object-cover" 
+          className="w-full lg:w-[736px] md:w-full sm:w-full lg:h-[600px] md:h-[400px] sm:h-[300px] h-[250px] object-cover transition-transform duration-300 hover:scale-105" 
         />
-      </div>
-      <div className=" lg:mt-5 md:mt-0 sm:mt-0 mt-0 col-span-1 lg:px-0 md:px-8 sm:px-6 px-4">
-        <h2 className="text-[1.3rem] lg:text-[45px] md:text-[36px] sm:text-[28px]  font-helvetica font-bold text-[#000000] lg:text-left md:text-center sm:text-center text-center">
+      </motion.div>
+      <motion.div 
+        className="lg:mt-5 md:mt-0 sm:mt-0 mt-0 col-span-1 lg:px-0 md:px-8 sm:px-6 px-4"
+        initial={{ x: 50, opacity: 0 }}
+        whileInView={{ x: 0, opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.3 }}
+        viewport={{ once: true }}
+      >
+        <motion.h2 
+          className="text-[1.3rem] lg:text-[45px] md:text-[36px] sm:text-[28px] font-helvetica font-bold text-[#000000] lg:text-left md:text-center sm:text-center text-center"
+          initial={{ y: 30, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          viewport={{ once: true }}
+        >
           Shiv Heat-Tech (Bharat) Pvt Ltd
-        </h2>
-        <p className="text-lg lg:text-[32px] md:text-[24px] sm:text-[20px] text-[18px] lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] leading-[1.4rem]  lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none font-helvetica font-light tracking-wide text-[#000000] font-helvetica-neue lg:text-left md:text-center sm:text-center text-center">
+        </motion.h2>
+        <motion.p 
+          className="text-lg lg:text-[32px] md:text-[24px] sm:text-[20px] text-[18px] lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] leading-[1.4rem] lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none font-helvetica font-light tracking-wide text-[#000000] font-helvetica-neue lg:text-left md:text-center sm:text-center text-center"
+          initial={{ y: 20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          viewport={{ once: true }}
+        >
           "Innovative Solutions in Vacuum Heat Treatment Technology"
-        </p>
-        <div className="space-y-4 lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] leading-[1.4rem] mt-4  lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] text-[#444444] font-helvetica">
-          <p className=" lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:text-left md:text-justify sm:text-justify text-justify">
+        </motion.p>
+        <motion.div 
+          className="space-y-4 lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] leading-[1.4rem] mt-4 lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] text-[#444444] font-helvetica"
+          initial={{ y: 30, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <p className="lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:text-left md:text-justify sm:text-justify text-justify">
             Nestled in the industrial hub of Vadodara, Gujarat, Shiv Heat-Tech (Bharat) Pvt Ltd stands as a
             trailblazer in the Vacuum Heat Treatment Industry. With an unwavering focus on quality and innovation,
             we adhere strictly to international standards and robust testing protocols, delivering services that
             redefine excellence.
           </p>
-          <p className=" lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:text-left md:text-justify sm:text-justify text-justify">
+          <p className="lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:text-left md:text-justify sm:text-justify text-justify">
             Operated by a highly trained team, our infrastructure enables us to meet diverse customer needs with
             precision and efficiency. Vacuum Heat Treatment technology plays a pivotal role in our operations,
             ensuring the highest standards of quality and performance across all applications.
           </p>
-        </div>
-        <div className="mt-4">
-          <p className="font-medium text-[#000000]  lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] lg:text-left md:text-center sm:text-center text-center">
+        </motion.div>
+        <motion.div 
+          className="mt-4"
+          initial={{ y: 30, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.7 }}
+          viewport={{ once: true }}
+        >
+          <p className="font-medium text-[#000000] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] lg:text-left md:text-center sm:text-center text-center">
             Our State-of-the-Art Infrastructure includes:
           </p>
-          <div className="py-4 flex flex-wrap lg:flex-row md:flex-col sm:flex-col flex-col lg:gap-8 md:gap-4 sm:gap-3 gap-3  lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none  lg:items-center md:items-start sm:items-start items-start">
-            <div className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full w-full">
-              <div className="w-[3px]  lg:h-8 md:h-6 sm:h-6 h-6 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
-              <span className="text-[#444444] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] font-light leading-tight">
-                Energy-efficient, eco-friendly vacuum furnaces
-              </span>
-            </div>
-            <div className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full w-full">
-              <div className="w-[3px] lg:h-8 md:h-6 sm:h-6 h-6 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
-              <span className="text-[#444444] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] font-light leading-tight">
-                Advanced automation systems
-              </span>
-            </div>
-            <div className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full w-full">
-              <div className="w-[3px] lg:h-8 md:h-6 sm:h-6 h-6 bg-[#CC3F27] mt-1 flex-shrink-0"></div>
-              <span className="text-[#444444] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] font-light leading-tight">
-                Imported high-performance equipment
-              </span>
-            </div>
+          <div className="py-4 flex flex-wrap lg:flex-row md:flex-col sm:flex-col flex-col lg:gap-8 md:gap-4 sm:gap-3 gap-3 lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:items-center md:items-start sm:items-start items-start">
+            {[
+              "Energy-efficient, eco-friendly vacuum furnaces",
+              "Advanced automation systems",
+              "Imported high-performance equipment"
+            ].map((item, index) => (
+              <motion.div 
+                key={index}
+                className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full w-full"
+                initial={{ x: -20, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.8 + index * 0.1 }}
+                viewport={{ once: true }}
+                whileHover={{ x: 5 }}
+              >
+                <motion.div 
+                  className="w-[3px] lg:h-8 md:h-6 sm:h-6 h-6 bg-[#CC3F27] mt-1 flex-shrink-0"
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  transition={{ duration: 0.3, delay: 0.9 + index * 0.1 }}
+                  viewport={{ once: true }}
+                />
+                <span className="text-[#444444] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] font-light leading-tight">
+                  {item}
+                </span>
+              </motion.div>
+            ))}
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
-  {/* </div> */}
-</section>
+</motion.section>
 
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
@@ -271,25 +269,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* <section className="py-20 bg-[#f3f3f3]">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2   items-start">
-            <div className="bg-[#d9d9d9]  h-[478px] w-[478px]"></div>
-
-            <div className=" px-4 mt-10">
-              <h3 className="text-[2rem] font-bold text-[#000000] font-helvetica-neue">Jay Prakash Mishra</h3>
-              <p className="text-2xl mt-1 text-[#000000] font-medium">Company Director</p>
-
-              <p className="text-[#444444] text-2xl font-light mt-6 leading-snug">
-                Under the visionary leadership of Mr. Jay Prakash Mishra, our Director, the company has harnessed
-                state-of-the-art technologies and imported equipment to offer unparalleled solutions. With decades of
-                expertise and a passion for innovation, he has pioneered the integration of cutting edge Vacuum Heat
-                Treatment technology into the company's core operations.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section> */}
+  
       <section className=" lg:py-20 md:py-16 sm:py-12 py-8 bg-[#f3f3f3]">
   <div className="container mx-auto  lg:px-4 md:px-6 sm:px-8 px-4">
     <div className="grid lg:grid-cols-2 md:grid-cols-1 sm:grid-cols-1 grid-cols-1 lg:gap-0 md:gap-8 sm:gap-6 gap-4 lg:items-start md:items-center sm:items-center items-center">
@@ -360,7 +340,7 @@ export default function AboutPage() {
         <img
           src="/expertise.png"
           alt="award"
-          className="mx-auto my-4 w-20 h-20 md:w-28 md:h-28 lg:w-[138px] lg:h-[138px]"
+            className="mx-auto my-4 w-20 h-20 md:w-28 md:h-28 lg:w-[138px] lg:h-[138px]"
         />
         <p className="mt-4 text-base md:text-lg lg:text-[1.25rem] font-normal text-[#000000]">
           Expertise backed by years of industry experience
@@ -383,7 +363,7 @@ export default function AboutPage() {
           src="/pricing.png"
           alt="hand coins"
           className="mx-auto my-4 w-20 h-20 md:w-28 md:h-28 lg:w-[138px] lg:h-[138px]"
-        />
+          />
         <p className="mt-4 text-base md:text-lg lg:text-[1.25rem] px-2 md:px-4 font-normal text-[#000000]">
           Competitive pricing
         </p>

@@ -221,6 +221,7 @@ import { Card } from "@/components/ui/card"
 import { Download, Plus, X } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
 
 interface ServiceData {
   title: string
@@ -257,150 +258,370 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
   return (
     <>
       {/* Hero Section */}
-       <section className="relative h-60 md:h-80 lg:h-96 bg-slate-900 flex items-center justify-center">
+      <motion.section 
+        className="relative h-60 md:h-80 lg:h-96 bg-slate-900 flex items-center justify-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+      >
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/images/shivhero.png')" }}
         />
         <div className="absolute inset-0 bg-slate-900/60" />
-        <div className="relative container lg:max-w-[90rem] z-10 w-full px-4 md:px-8">
+        <motion.div 
+          className="relative container lg:max-w-[90rem] z-10 w-full px-4 md:px-8"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
           <h1 className="font-medium lg:max-w-xl text-left text-3xl md:text-5xl lg:text-[4rem] text-white leading-tight lg:leading-[5rem]">
             {data.title}
           </h1>
-        </div>
-      </section>
+        </motion.div>
+      </motion.section>
 
       {/* Main Content */}
-      <section className="py-12 sm:py-16 px-4">
+      <motion.section 
+        className="py-12 sm:py-16 px-4"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Sidebar */}
-            <div className="lg:col-span-1 space-y-8 sm:space-y-10">
+            <motion.div 
+              className="lg:col-span-1 space-y-8 sm:space-y-10"
+              initial={{ x: -50, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
               {/* Services Menu */}
-              <Card className="p-0 rounded-none border-[#B5B5B5] shadow-none overflow-hidden">
-                <div className="bg-[#CC3F27] text-white p-4 sm:p-6">
-                  <h3 className="text-xl sm:text-2xl md:text-[2rem] font-medium">Services</h3>
-                </div>
-                <div>
-                  {services.map((service, index) => (
-                    <Link
-                      key={index}
-                      href={service.href}
-                      className={`block px-4 py-3 sm:p-4 border-b border-[#B5B5B5] last:border-b-0 font-medium leading-8 sm:leading-12 cursor-pointer hover:bg-gray-50 text-lg sm:text-xl md:text-2xl ${
-                        service.active
-                          ? "bg-red-50 border-l-4 border-l-red-600 text-red-600"
-                          : "text-[#444444]"
-                      }`}
-                    >
-                      {service.name}
-                    </Link>
-                  ))}
-                </div>
-              </Card>
+              <motion.div
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Card className="p-0 rounded-none border-[#B5B5B5] shadow-none overflow-hidden">
+                  <motion.div 
+                    className="bg-[#CC3F27] text-white p-4 sm:p-6"
+                    initial={{ y: -20, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.3 }}
+                    viewport={{ once: true }}
+                  >
+                    <h3 className="text-xl sm:text-2xl md:text-[2rem] font-medium">Services</h3>
+                  </motion.div>
+                  <div>
+                    {services.map((service, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ x: -20, opacity: 0 }}
+                        whileInView={{ x: 0, opacity: 1 }}
+                        transition={{ duration: 0.4, delay: 0.4 + index * 0.1 }}
+                        viewport={{ once: true }}
+                        whileHover={{ x: 5, backgroundColor: "#f9fafb" }}
+                      >
+                        <Link
+                          href={service.href}
+                          className={`block px-4 py-3 sm:p-4 border-b border-[#B5B5B5] last:border-b-0 font-medium leading-8 sm:leading-12 cursor-pointer text-lg sm:text-xl md:text-2xl transition-colors duration-200 ${
+                            service.active
+                              ? "bg-red-50 border-l-4 border-l-red-600 text-red-600"
+                              : "text-[#444444]"
+                          }`}
+                        >
+                          {service.name}
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </div>
+                </Card>
+              </motion.div>
 
               {/* Download Brochure */}
-              <Card className="p-0 shadow-none border-[#b5b5b5] rounded-none overflow-hidden">
-                <div className="bg-[#cc3f27] text-white p-4 sm:p-6">
-                  <h3 className="text-xl sm:text-2xl md:text-[2rem] font-medium">Download Brochure</h3>
-                </div>
-                <div className="p-4 sm:p-6">
-                  <p className="text-[#444444] border-b pb-4 sm:pb-6 border-[#cdcdcd] font-normal tracking-tight text-base sm:text-lg md:text-2xl mb-4">
-                    Please download our document to see specific data of the service and how we work.
-                  </p>
-                  <Button
-                    variant="outline"
-                    className="w-full border-0 shadow-none justify-between sm:justify-start text-[#444444] bg-transparent font-normal text-base sm:text-xl md:text-2xl"
+              <motion.div
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Card className="p-0 shadow-none border-[#b5b5b5] rounded-none overflow-hidden">
+                  <motion.div 
+                    className="bg-[#cc3f27] text-white p-4 sm:p-6"
+                    initial={{ y: -20, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.8 }}
+                    viewport={{ once: true }}
                   >
-                    Download Brochure
-                    <Download className="w-5 h-5 sm:w-6 sm:h-6 text-[#CC3F27]" />
-                  </Button>
-                </div>
-              </Card>
-            </div>
+                    <h3 className="text-xl sm:text-2xl md:text-[2rem] font-medium">Download Brochure</h3>
+                  </motion.div>
+                  <motion.div 
+                    className="p-4 sm:p-6"
+                    initial={{ y: 20, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.9 }}
+                    viewport={{ once: true }}
+                  >
+                    <p className="text-[#444444] border-b pb-4 sm:pb-6 border-[#cdcdcd] font-normal tracking-tight text-base sm:text-lg md:text-2xl mb-4">
+                      Please download our document to see specific data of the service and how we work.
+                    </p>
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <Button
+                        variant="outline"
+                        className="w-full border-0 shadow-none justify-between sm:justify-start text-[#444444] bg-transparent font-normal text-base sm:text-xl md:text-2xl"
+                      >
+                        Download Brochure
+                        <motion.div
+                          animate={{ y: [0, -2, 0] }}
+                          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                        >
+                          <Download className="w-5 h-5 sm:w-6 sm:h-6 text-[#CC3F27]" />
+                        </motion.div>
+                      </Button>
+                    </motion.div>
+                  </motion.div>
+                </Card>
+              </motion.div>
+            </motion.div>
 
             {/* Main Content */}
-            <div className="lg:col-span-2 space-y-8">
+            <motion.div 
+              className="lg:col-span-2 space-y-8"
+              initial={{ x: 50, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              viewport={{ once: true }}
+            >
               {/* Service Image */}
-              <div className="w-full h-56 sm:h-72 md:h-88 bg-[#D9D9D9] flex items-center justify-center">
+              <motion.div 
+                className="w-full h-56 sm:h-72 md:h-88 bg-[#D9D9D9] flex items-center justify-center overflow-hidden rounded-lg"
+                initial={{ scale: 0.9, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                viewport={{ once: true }}
+                whileHover={{ scale: 1.02 }}
+              >
                 <div
-                  className="w-full h-full bg-cover bg-center rounded-lg"
+                  className="w-full h-full bg-cover bg-center transition-transform duration-500 hover:scale-105"
                   style={{
                     backgroundImage: "url('/vacuum-hardening-furnace-industrial-equipment.jpg')",
                   }}
                 />
-              </div>
+              </motion.div>
 
               {/* Service Title and Description */}
-              <div>
-                <h2 className="text-2xl sm:text-4xl md:text-[2.8125rem] font-bold text-[#000000] mb-2">
+              <motion.div
+                initial={{ y: 30, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                viewport={{ once: true }}
+              >
+                <motion.h2 
+                  className="text-2xl sm:text-4xl md:text-[2.8125rem] font-bold text-[#000000] mb-2"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.6 }}
+                  viewport={{ once: true }}
+                >
                   {data.title
                     .replace(/VACUUM |STRESS /, "")
                     .replace(
                       /HARDENING|TEMPERING|RELIEVING|ANNEALING/,
                       (match) => match.charAt(0) + match.slice(1).toLowerCase(),
                     )}
-                </h2>
-                <h3 className="text-lg sm:text-2xl md:text-[2rem] font-normal text-[#000000] mb-4 sm:mb-6">
+                </motion.h2>
+                <motion.h3 
+                  className="text-lg sm:text-2xl md:text-[2rem] font-normal text-[#000000] mb-4 sm:mb-6"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.7 }}
+                  viewport={{ once: true }}
+                >
                   {data.subtitle}
-                </h3>
+                </motion.h3>
 
-                <p className="text-[#444444] font-normal text-sm sm:text-base leading-relaxed mb-4">
+                <motion.p 
+                  className="text-[#444444] font-normal text-sm sm:text-base leading-relaxed mb-4"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.8 }}
+                  viewport={{ once: true }}
+                >
                   {data.description}
-                </p>
+                </motion.p>
 
-                <p className="text-gray-700 text-sm sm:text-base leading-relaxed">{data.additionalInfo}</p>
-              </div>
+                <motion.p 
+                  className="text-gray-700 text-sm sm:text-base leading-relaxed"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.9 }}
+                  viewport={{ once: true }}
+                >
+                  {data.additionalInfo}
+                </motion.p>
+              </motion.div>
 
               {/* Process Explanation */}
-              <div>
-                <h2 className="text-2xl sm:text-4xl md:text-[2.8125rem] font-bold text-[#000000]">
+              <motion.div
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+                viewport={{ once: true }}
+              >
+                <motion.h2 
+                  className="text-2xl sm:text-4xl md:text-[2.8125rem] font-bold text-[#000000]"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.7 }}
+                  viewport={{ once: true }}
+                >
                   {data.processTitle}
-                </h2>
-                <h3 className="text-lg sm:text-2xl md:text-[2rem] font-normal text-[#000000] mb-3 sm:mb-4">
+                </motion.h2>
+                <motion.h3 
+                  className="text-lg sm:text-2xl md:text-[2rem] font-normal text-[#000000] mb-3 sm:mb-4"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.8 }}
+                  viewport={{ once: true }}
+                >
                   {data.processSubtitle}
-                </h3>
+                </motion.h3>
 
-                <p className="text-[#444444] leading-relaxed mb-3 sm:mb-4 text-sm sm:text-base">
+                <motion.p 
+                  className="text-[#444444] leading-relaxed mb-3 sm:mb-4 text-sm sm:text-base"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.9 }}
+                  viewport={{ once: true }}
+                >
                   {data.processDescription}
-                </p>
+                </motion.p>
 
-                <p className="text-[#444444] leading-relaxed mb-5 sm:mb-6 text-sm sm:text-base">
+                <motion.p 
+                  className="text-[#444444] leading-relaxed mb-5 sm:mb-6 text-sm sm:text-base"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 1 }}
+                  viewport={{ once: true }}
+                >
                   {data.processDetails}
-                </p>
+                </motion.p>
 
                 {/* Benefits List */}
-                <ul className="space-y-2 sm:space-y-3 mb-5 sm:mb-6">
+                <motion.ul 
+                  className="space-y-2 sm:space-y-3 mb-5 sm:mb-6"
+                  initial={{ y: 30, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 1.1 }}
+                  viewport={{ once: true }}
+                >
                   {data.benefits.map((benefit, index) => (
-                    <li key={index} className="flex items-center gap-2 sm:gap-3">
-                      <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#007E40]" />
+                    <motion.li 
+                      key={index} 
+                      className="flex items-center gap-2 sm:gap-3"
+                      initial={{ x: -20, opacity: 0 }}
+                      whileInView={{ x: 0, opacity: 1 }}
+                      transition={{ duration: 0.4, delay: 1.2 + index * 0.1 }}
+                      viewport={{ once: true }}
+                      whileHover={{ x: 5 }}
+                    >
+                      <motion.div 
+                        className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#007E40]"
+                        initial={{ scale: 0 }}
+                        whileInView={{ scale: 1 }}
+                        transition={{ duration: 0.3, delay: 1.3 + index * 0.1 }}
+                        viewport={{ once: true }}
+                      />
                       <span className="text-[#000000] leading-6 sm:leading-8 text-sm sm:text-base">{benefit}</span>
-                    </li>
+                    </motion.li>
                   ))}
-                </ul>
+                </motion.ul>
 
-                <p className="text-[#444444] text-sm sm:text-base leading-relaxed">{data.conclusion}</p>
-              </div>
+                <motion.p 
+                  className="text-[#444444] text-sm sm:text-base leading-relaxed"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 1.5 }}
+                  viewport={{ once: true }}
+                >
+                  {data.conclusion}
+                </motion.p>
+              </motion.div>
 
               {/* Who We Serve */}
-              <div>
-                <h2 className="text-2xl sm:text-4xl md:text-[2.8125rem] font-bold text-[#000000]">Who We Serve</h2>
-                <p className="text-[#444444] leading-relaxed text-sm sm:text-base mb-4 sm:mb-6">
+              <motion.div
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.7 }}
+                viewport={{ once: true }}
+              >
+                <motion.h2 
+                  className="text-2xl sm:text-4xl md:text-[2.8125rem] font-bold text-[#000000]"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.8 }}
+                  viewport={{ once: true }}
+                >
+                  Who We Serve
+                </motion.h2>
+                <motion.p 
+                  className="text-[#444444] leading-relaxed text-sm sm:text-base mb-4 sm:mb-6"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.9 }}
+                  viewport={{ once: true }}
+                >
                   We work with a wide range of industries, including:
-                </p>
+                </motion.p>
 
-                <ul className="space-y-2 sm:space-y-3">
+                <motion.ul 
+                  className="space-y-2 sm:space-y-3"
+                  initial={{ y: 30, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 1 }}
+                  viewport={{ once: true }}
+                >
                   {data.industries.map((industry, index) => (
-                    <li key={index} className="flex items-center gap-2 sm:gap-3">
-                      <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#007E40]" />
+                    <motion.li 
+                      key={index} 
+                      className="flex items-center gap-2 sm:gap-3"
+                      initial={{ x: -20, opacity: 0 }}
+                      whileInView={{ x: 0, opacity: 1 }}
+                      transition={{ duration: 0.4, delay: 1.1 + index * 0.1 }}
+                      viewport={{ once: true }}
+                      whileHover={{ x: 5 }}
+                    >
+                      <motion.div 
+                        className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#007E40]"
+                        initial={{ scale: 0 }}
+                        whileInView={{ scale: 1 }}
+                        transition={{ duration: 0.3, delay: 1.2 + index * 0.1 }}
+                        viewport={{ once: true }}
+                      />
                       <span className="text-gray-700 text-sm sm:text-base">{industry}</span>
-                    </li>
+                    </motion.li>
                   ))}
-                </ul>
-              </div>
+                </motion.ul>
+              </motion.div>
 
               {/* FAQs */}
-              <div>
-                <h2 className="text-2xl sm:text-4xl md:text-[2.8125rem] font-bold text-[#000000] mb-4 sm:mb-6">
+              <motion.div
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+                viewport={{ once: true }}
+              >
+                <motion.h2 
+                  className="text-2xl sm:text-4xl md:text-[2.8125rem] font-bold text-[#000000] mb-4 sm:mb-6"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.9 }}
+                  viewport={{ once: true }}
+                >
                   {data.title
                     .replace(/VACUUM |STRESS /, "")
                     .replace(
@@ -408,35 +629,65 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       (match) => match.charAt(0) + match.slice(1).toLowerCase(),
                     )}{" "}
                   - Frequently Asked Questions (FAQs)
-                </h2>
+                </motion.h2>
 
                 <div className="space-y-3 sm:space-y-4">
                   {data.faqs.map((faq, index) => (
-                    <div key={index} className="border overflow-hidden">
-                      <button
+                    <motion.div 
+                      key={index} 
+                      className="border overflow-hidden"
+                      initial={{ y: 20, opacity: 0 }}
+                      whileInView={{ y: 0, opacity: 1 }}
+                      transition={{ duration: 0.4, delay: 1 + index * 0.1 }}
+                      viewport={{ once: true }}
+                      whileHover={{ scale: 1.01 }}
+                    >
+                      <motion.button
                         onClick={() => setOpenFaq(openFaq === index ? null : index)}
                         className="w-full p-3 sm:p-4 text-left bg-[#F6F6F6] hover:bg-gray-100 transition-colors flex items-center justify-between border-t cursor-pointer"
+                        whileHover={{ backgroundColor: "#f3f4f6" }}
+                        whileTap={{ scale: 0.98 }}
                       >
                         <span className="font-normal text-sm sm:text-base text-[#000000]">{faq.question}</span>
-                        {openFaq === index ? (
-                          <X className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 flex-shrink-0" />
-                        ) : (
-                          <Plus className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 flex-shrink-0" />
+                        <motion.div
+                          animate={{ rotate: openFaq === index ? 45 : 0 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          {openFaq === index ? (
+                            <X className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 flex-shrink-0" />
+                          ) : (
+                            <Plus className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 flex-shrink-0" />
+                          )}
+                        </motion.div>
+                      </motion.button>
+                      <AnimatePresence>
+                        {openFaq === index && (
+                          <motion.div 
+                            className="bg-[#F6F6F6] border-t border-[#B5B5B5] overflow-hidden"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3, ease: "easeInOut" }}
+                          >
+                            <motion.p 
+                              className="p-3 sm:p-4 font-normal text-sm sm:text-base text-[#000000]"
+                              initial={{ y: -10, opacity: 0 }}
+                              animate={{ y: 0, opacity: 1 }}
+                              transition={{ duration: 0.2, delay: 0.1 }}
+                            >
+                              {faq.answer}
+                            </motion.p>
+                          </motion.div>
                         )}
-                      </button>
-                      {openFaq === index && (
-                        <div className="p-3 sm:p-4 bg-[#F6F6F6] border-t border-[#B5B5B5]">
-                          <p className="font-normal text-sm sm:text-base text-[#000000]">{faq.answer}</p>
-                        </div>
-                      )}
-                    </div>
+                      </AnimatePresence>
+                    </motion.div>
                   ))}
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </>
   )
 }

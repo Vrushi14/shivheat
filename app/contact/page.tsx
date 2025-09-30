@@ -112,9 +112,12 @@
 //   )
 // }
 
+"use client";
+
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { Button } from "@/components/ui/button"
+import { motion } from "framer-motion"
 
 export default function ContactPage() {
   return (
@@ -122,7 +125,12 @@ export default function ContactPage() {
       <Header />
 
       {/* Hero Section */}
-      <div className="relative h-64 sm:h-80 md:h-96 bg-slate-900 flex items-center justify-center">
+      <motion.div 
+        className="relative h-64 sm:h-80 md:h-96 bg-slate-900 flex items-center justify-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+      >
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -130,120 +138,182 @@ export default function ContactPage() {
           }}
         />
         <div className="absolute inset-0 bg-slate-900/60" />
-        <div className="relative z-10 w-full">
+        <motion.div 
+          className="relative z-10 w-full"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
           <h1 className="px-6 sm:px-12 md:mx-28 font-medium md:max-w-xl text-left text-3xl sm:text-5xl md:text-[4rem] text-white leading-snug sm:leading-tight md:leading-[5rem]">
             CONTACT US
           </h1>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Contact Section */}
-      <div className="py-12 sm:py-16 bg-gray-50">
+      <motion.div 
+        className="py-12 sm:py-16 bg-gray-50"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
         <div className="container mx-auto px-6 sm:px-8">
           <div className="grid lg:grid-cols-2 gap-12 sm:gap-16">
             {/* Left Column - Contact Information */}
-            <div className="mt-6 sm:mt-10">
-              <h2 className="text-2xl sm:text-3xl md:text-[2.8125rem] font-bold text-[#000000] mb-6 sm:mb-8 leading-snug md:leading-tight">
+            <motion.div 
+              className="mt-6 sm:mt-10"
+              initial={{ x: -50, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <motion.h2 
+                className="text-2xl sm:text-3xl md:text-[2.8125rem] font-bold text-[#000000] mb-6 sm:mb-8 leading-snug md:leading-tight"
+                initial={{ y: 30, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                viewport={{ once: true }}
+              >
                 We are always ready to help you and answer your questions
-              </h2>
+              </motion.h2>
 
               <div className="space-y-6 sm:space-y-8">
-                <div>
-                  <h3 className="text-xl sm:text-2xl md:text-[2rem] font-bold text-[#000000] mb-3 sm:mb-4">
-                    Vadodara
-                  </h3>
-                  <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal mb-4 sm:mb-6">
-                    Plot No 70, Savli GIDC,
-                    <br />
-                    Manjusar Vadodara - 391775
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-xl sm:text-2xl md:text-[2rem] font-bold text-[#000000] mb-2">
-                    Phone
-                  </h3>
-                  <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal mb-4 sm:mb-6">
-                    +91 8153071978
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-xl sm:text-2xl md:text-[2rem] font-bold text-[#000000] mb-3 sm:mb-4">
-                    Email
-                  </h3>
-                  <p className="text-base sm:text-xl md:text-[2rem] text-[#CC3F27] font-normal mb-1">
-                    sales@shivheattech.com
-                  </p>
-                  <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
-                    www.shivheattech.com
-                  </p>
-                </div>
+                {[
+                  {
+                    title: "Vadodara",
+                    content: "Plot No 70, Savli GIDC,\nManjusar Vadodara - 391775"
+                  },
+                  {
+                    title: "Phone",
+                    content: "+91 8153071978"
+                  },
+                  {
+                    title: "Email",
+                    content: "sales@shivheattech.com\nwww.shivheattech.com"
+                  }
+                ].map((item, index) => (
+                  <motion.div
+                    key={item.title}
+                    initial={{ y: 30, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
+                    viewport={{ once: true }}
+                    whileHover={{ x: 5 }}
+                  >
+                    <h3 className="text-xl sm:text-2xl md:text-[2rem] font-bold text-[#000000] mb-2 sm:mb-4">
+                      {item.title}
+                    </h3>
+                    {item.title === "Email" ? (
+                      <div>
+                        <p className="text-base sm:text-xl md:text-[2rem] text-[#CC3F27] font-normal mb-1">
+                          sales@shivheattech.com
+                        </p>
+                        <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                          www.shivheattech.com
+                        </p>
+                      </div>
+                    ) : (
+                      <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal mb-4 sm:mb-6 whitespace-pre-line">
+                        {item.content}
+                      </p>
+                    )}
+                  </motion.div>
+                ))}
               </div>
-            </div>
+            </motion.div>
 
             {/* Right Column - Contact Form */}
-            <div className="bg-[#F3F3F3] p-6 sm:p-8 rounded-lg shadow-sm">
-              <h2 className="text-2xl sm:text-3xl md:text-[2.8125rem] font-bold text-[#000000] mb-6 sm:mb-8">
+            <motion.div 
+              className="bg-[#F3F3F3] p-6 sm:p-8 rounded-lg shadow-sm"
+              initial={{ x: 50, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              viewport={{ once: true }}
+            >
+              <motion.h2 
+                className="text-2xl sm:text-3xl md:text-[2.8125rem] font-bold text-[#000000] mb-6 sm:mb-8"
+                initial={{ y: 30, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                viewport={{ once: true }}
+              >
                 Get in Touch
-              </h2>
+              </motion.h2>
 
               <form className="space-y-4 sm:space-y-6 py-4 sm:py-6">
-                <div>
-                  <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none"
-                    placeholder="Enter your full name"
-                  />
-                </div>
+                {[
+                  { label: "Full Name", type: "text", placeholder: "Enter your full name" },
+                  { label: "Email", type: "email", placeholder: "Enter your email address" },
+                  { label: "Subject", type: "text", placeholder: "Enter subject" }
+                ].map((field, index) => (
+                  <motion.div
+                    key={field.label}
+                    initial={{ y: 20, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
+                      {field.label}
+                    </label>
+                    <motion.input
+                      type={field.type}
+                      className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none transition-all duration-300"
+                      placeholder={field.placeholder}
+                      whileFocus={{ scale: 1.02 }}
+                    />
+                  </motion.div>
+                ))}
 
-                <div>
-                  <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none"
-                    placeholder="Enter your email address"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none"
-                    placeholder="Enter subject"
-                  />
-                </div>
-
-                <div>
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.8 }}
+                  viewport={{ once: true }}
+                >
                   <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
                     Message
                   </label>
-                  <textarea
+                  <motion.textarea
                     rows={5}
-                    className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none"
+                    className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none transition-all duration-300"
                     placeholder="Enter your message"
+                    whileFocus={{ scale: 1.02 }}
                   />
-                </div>
+                </motion.div>
 
-                <Button className="bg-[#CC3F27] rounded-none hover:bg-[#CC3F27] text-white px-6 sm:px-8 py-3 sm:py-6 cursor-pointer text-sm sm:text-base font-bold uppercase tracking-wide w-full sm:w-auto">
-                  SEND A MESSAGE
-                </Button>
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.9 }}
+                  viewport={{ once: true }}
+                >
+                  <motion.div
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Button className="bg-[#CC3F27] rounded-none hover:bg-[#CC3F27] text-white px-6 sm:px-8 py-3 sm:py-6 cursor-pointer text-sm sm:text-base font-bold uppercase tracking-wide w-full sm:w-auto">
+                      SEND A MESSAGE
+                    </Button>
+                  </motion.div>
+                </motion.div>
               </form>
-            </div>
+            </motion.div>
           </div>
 
           {/* Map / Placeholder */}
-          <div className="mt-12 sm:mt-20 bg-[#d9d9d9] w-full h-64 sm:h-[450px]" />
+          <motion.div 
+            className="mt-12 sm:mt-20 bg-[#d9d9d9] w-full h-64 sm:h-[450px]"
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 1 }}
+            viewport={{ once: true }}
+            whileHover={{ scale: 1.02 }}
+          />
         </div>
-      </div>
+      </motion.div>
 
       <Footer />
     </div>
