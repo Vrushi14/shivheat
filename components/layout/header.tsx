@@ -3,14 +3,25 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+
+// Global variable to track if header has animated (persists across page navigations)
+let hasHeaderAnimated = false;
 
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [shouldAnimate, setShouldAnimate] = useState(!hasHeaderAnimated);
+
+  useEffect(() => {
+    if (!hasHeaderAnimated) {
+      hasHeaderAnimated = true;
+    }
+  }, []);
 
   const linkClasses = (href: string) =>
     pathname === href
@@ -27,18 +38,18 @@ export function Header() {
   return (
     <motion.header 
       className="border-b border-[#c2c2c2] relative z-30"
-      initial={{ y: -100, opacity: 0 }}
+      initial={shouldAnimate ? { y: -100, opacity: 0 } : { y: 0, opacity: 1 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      transition={{ duration: shouldAnimate ? 0.5 : 0, ease: "easeOut" }}
     >
       {/* Top Bar */}
-      <div className="flex  lg:flex-row items-center justify-between mx-auto px-4 lg:px-12">
+      <div className="flex lg:flex-row items-center justify-between mx-auto px-4 lg:px-12">
         {/* Logo */}
         <motion.div 
           className="flex items-center border-r lg:border-r border-[#c2c2c2] px-6 lg:px-10 py-4"
-          initial={{ x: -50, opacity: 0 }}
+          initial={shouldAnimate ? { x: -50, opacity: 0 } : { x: 0, opacity: 1 }}
           animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: shouldAnimate ? 0.6 : 0, delay: shouldAnimate ? 0.2 : 0 }}
           whileHover={{ scale: 1.05 }}
         >
           <Image 
@@ -54,9 +65,9 @@ export function Header() {
         {/* Contact Info */}
         <motion.div 
           className="hidden md:flex flex-1 justify-end gap-8 lg:gap-14 px-6 lg:px-20 py-4 text-sm lg:text-[0.9375rem] text-[#000000]"
-          initial={{ x: 50, opacity: 0 }}
+          initial={shouldAnimate ? { x: 50, opacity: 0 } : { x: 0, opacity: 1 }}
           animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: shouldAnimate ? 0.6 : 0, delay: shouldAnimate ? 0.3 : 0 }}
         >
           <motion.div 
             className="flex items-center gap-2 lg:gap-4"
@@ -122,12 +133,12 @@ export function Header() {
       {/* Bottom Nav */}
       <motion.div 
         className="hidden md:flex justify-between border-t border-[#c2c2c2]"
-        initial={{ y: 20, opacity: 0 }}
+        initial={shouldAnimate ? { y: 20, opacity: 0 } : { y: 0, opacity: 1 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
+        transition={{ duration: shouldAnimate ? 0.5 : 0, delay: shouldAnimate ? 0.4 : 0 }}
       >
         {/* Nav Links */}
-        <nav className="flex  flex-1 ml-12 lg:ml-24 gap-6 lg:gap-12 text-[0.9rem] lg:text-[1rem] font-medium text-black uppercase">
+        <nav className="flex flex-1 ml-12 lg:ml-24 gap-6 lg:gap-12 text-[0.9rem] lg:text-[1rem] font-medium text-black uppercase">
           <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
             <Link href="/" className={linkClasses("/")}>
               Home
@@ -161,20 +172,14 @@ export function Header() {
                   exit={{ opacity: 0, y: -10, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
                 >
-                  {services.map((service, index) => (
-                    <motion.div
+                  {services.map((service) => (
+                    <Link
                       key={service.href}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.2, delay: index * 0.05 }}
+                      href={service.href}
+                      className="block px-6 py-3 text-sm font-medium text-black hover:bg-[#f8f8f8] hover:text-[#cc3f27] transition-colors duration-200 border-b border-[#f0f0f0] last:border-b-0"
                     >
-                      <Link
-                        href={service.href}
-                        className="block px-6 py-3 text-sm font-medium text-black hover:bg-[#f8f8f8] hover:text-[#cc3f27] transition-colors duration-200 border-b border-[#f0f0f0] last:border-b-0 "
-                      >
-                        {service.name}
-                      </Link>
-                    </motion.div>
+                      {service.name}
+                    </Link>
                   ))}
                 </motion.div>
               )}
@@ -201,9 +206,9 @@ export function Header() {
         {/* CTA Button */}
         <motion.div 
           className="px-4 lg:px-6 lg:mr-14 h-full"
-          initial={{ x: 30, opacity: 0 }}
+          initial={shouldAnimate ? { x: 30, opacity: 0 } : { x: 0, opacity: 1 }}
           animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
+          transition={{ duration: shouldAnimate ? 0.5 : 0, delay: shouldAnimate ? 0.5 : 0 }}
         >
           <motion.div
             whileHover={{ scale: 1.05, y: -2 }}
@@ -244,40 +249,84 @@ export function Header() {
             >
               {[
                 { href: "/", label: "Home" },
-                { href: "/about", label: "About Us" },
-                { href: "/services", label: "Services" },
+                { href: "/about", label: "About Us" }
+              ].map((item) => (
+                <Link 
+                  key={item.href}
+                  href={item.href} 
+                  className={linkClasses(item.href)} 
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              
+              {/* Mobile Services Dropdown */}
+              <div>
+                <button
+                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                  className={`${linkClasses("/services")} w-full text-left flex items-center justify-between`}
+                >
+                  <p className="text-[1rem] sm:text-base">Services</p>
+                  <motion.span
+                    animate={{ rotate: mobileServicesOpen ? 180 : 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <X size={20} className={mobileServicesOpen ? "" : "rotate-45"} />
+                  </motion.span>
+                </button>
+                
+                <AnimatePresence>
+                  {mobileServicesOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pl-4 py-2 space-y-1">
+                        {services.map((service) => (
+                          <Link
+                            key={service.href}
+                            href={service.href}
+                            className="block py-2 text-sm text-gray-600 hover:text-[#cc3f27] transition-colors"
+                            onClick={() => {
+                              setMobileOpen(false);
+                              setMobileServicesOpen(false);
+                            }}
+                          >
+                            {service.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {[
                 { href: "/products", label: "Product" },
                 { href: "/steel-grades", label: "Steel Grades" },
                 { href: "/contact", label: "Contact Us" }
-              ].map((item, index) => (
-                <motion.div
+              ].map((item) => (
+                <Link 
                   key={item.href}
-                  initial={{ x: -30, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ duration: 0.3, delay: index * 0.1 }}
-                >
-                  <Link 
-                    href={item.href} 
-                    className={linkClasses(item.href)} 
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                </motion.div>
-              ))}
-              <motion.div
-                initial={{ x: -30, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.3, delay: 0.6 }}
-              >
-                <Link
-                  href="/quote"
+                  href={item.href} 
+                  className={linkClasses(item.href)} 
                   onClick={() => setMobileOpen(false)}
-                  className="mt-4 bg-[#c0392b] text-white text-[0.9rem] font-bold px-6 py-3 uppercase tracking-wide flex items-center gap-1 hover:bg-[#a93226]"
                 >
-                  Request a Quote <span><ArrowUpRight className="w-5 h-5 ml-2" /></span>
+                  {item.label}
                 </Link>
-              </motion.div>
+              ))}
+              
+              <Link
+                href="/quote"
+                onClick={() => setMobileOpen(false)}
+                className="mt-4 bg-[#c0392b] text-white text-[0.9rem] font-bold px-6 py-3 uppercase tracking-wide flex items-center gap-1 hover:bg-[#a93226]"
+              >
+                Request a Quote <span><ArrowUpRight className="w-5 h-5 ml-2" /></span>
+              </Link>
             </motion.nav>
           </motion.div>
         )}
@@ -285,172 +334,3 @@ export function Header() {
     </motion.header>
   );
 }
-
-
-// "use client";
-
-// import Image from "next/image";
-// import Link from "next/link";
-// import { usePathname } from "next/navigation";
-// import { useState } from "react";
-// import { ArrowUpRight, Menu, X } from "lucide-react";
-
-// export function Header() {
-//   const pathname = usePathname();
-//   const [mobileOpen, setMobileOpen] = useState(false);
-//   const [servicesOpen, setServicesOpen] = useState(false);
-
-//   const linkClasses = (href: string) =>
-//     pathname === href
-//       ? "lg:py-3 py-2 border-t-4 border-[#cc3f27] text-[#cc3f27] hover:text-[#c0392b] block"
-//       : "lg:py-4 py-2 hover:text-[#c0392b] block";
-
-//   const services = [
-//     { name: "Annealing", href: "/services/annealing" },
-//     { name: "Stress Relieving", href: "/services/stress-relieving" },
-//     { name: "Vacuum Hardening", href: "/services/vacuum-hardening" },
-//     { name: "Vacuum Tempering", href: "/services/vacuum-tempering" }
-//   ];
-
-//   return (
-//     <header className="border-b border-[#c2c2c2]">
-//       {/* Top Bar */}
-//       <div className="flex  lg:flex-row items-center justify-between mx-auto px-4 lg:px-12">
-//         {/* Logo */}
-//         <div className="flex items-center border-r lg:border-r border-[#c2c2c2] px-6 lg:px-10 py-4">
-//           <img src="/logo-header.png" alt="Shiv Heat Tech" className="md:w-[183px] md:h-[79px] w-[120px] h-[55px] object-contain" />
-//         </div>
-
-//         {/* Contact Info */}
-//         <div className="hidden md:flex flex-1 justify-end gap-8 lg:gap-14 px-6 lg:px-20 py-4 text-sm lg:text-[0.9375rem] text-[#000000]">
-//           <div className="flex items-center gap-2 lg:gap-4">
-//             <img
-//               src="/calling.png"
-//               alt="call"
-//               className="w-5 h-5 text-[#cc3f27] object-cover"
-//             />
-//             <span>+91 81530 71978</span>
-//           </div>
-//           <div className="flex items-center gap-2 lg:gap-4">
-//             <img
-//               src="/message.png"
-//               alt="email"
-//               className="w-5 h-5 text-[#cc3f27] object-cover"
-//             />
-//             <span>sales@shivhealthtech.com</span>
-//           </div>
-//           <div className="flex items-center gap-2 lg:gap-4">
-//             <img
-//               src="/location.png"
-//               alt="map"
-//               className="w-5 h-5 text-[#cc3f27] object-cover"
-//             />
-//             <span>Plot No70, Savli GIDC, Vadodara</span>
-//           </div>
-//         </div>
-
-//         {/* Mobile Menu Toggle */}
-//         <button
-//           className="md:hidden ml-auto p-3"
-//           onClick={() => setMobileOpen(!mobileOpen)}
-//         >
-//           {mobileOpen ? <X size={28} /> : <Menu size={28} />}
-//         </button>
-//       </div>
-
-//       {/* Bottom Nav */}
-//       <div className="hidden md:flex justify-between border-t border-[#c2c2c2]">
-//         {/* Nav Links */}
-//         <nav className="flex  flex-1 ml-12 lg:ml-24 gap-6 lg:gap-12 text-[0.9rem] lg:text-[1rem] font-medium text-black uppercase">
-//           <Link href="/" className={linkClasses("/")}>
-//             Home
-//           </Link>
-//           <Link href="/about" className={linkClasses("/about")}>
-//             About Us
-//           </Link>
-          
-//           {/* Services with Dropdown */}
-//           <div 
-//             className="relative"
-//             onMouseEnter={() => setServicesOpen(true)}
-//             onMouseLeave={() => setServicesOpen(false)}
-//           >
-//             <Link href="/services" className={linkClasses("/services")}>
-//               Services
-//             </Link>
-            
-//             {/* Dropdown Menu */}
-//             <div className={`absolute top-full left-0 mt-0 w-56 bg-white border border-[#c2c2c2] shadow-lg transform transition-all duration-300 ease-in-out z-50 ${
-//               servicesOpen 
-//                 ? 'opacity-100 translate-y-0 visible' 
-//                 : 'opacity-0 -translate-y-2 invisible'
-//             }`}>
-//               {services.map((service) => (
-//                 <Link
-//                   key={service.href}
-//                   href={service.href}
-//                   className="block px-6 py-3 text-sm font-medium text-black hover:bg-[#f8f8f8] hover:text-[#cc3f27] transition-colors duration-200 border-b border-[#f0f0f0] last:border-b-0"
-//                 >
-//                   {service.name}
-//                 </Link>
-//               ))}
-//             </div>
-//           </div>
-          
-//           <Link href="/products" className={linkClasses("/products")}>
-//             Product
-//           </Link>
-//           <Link href="/steel-grades" className={linkClasses("/steel-grades")}>
-//             Steel Grades
-//           </Link>
-//           <Link href="/contact" className={linkClasses("/contact")}>
-//             Contact Us
-//           </Link>
-//         </nav>
-
-//         {/* CTA Button */}
-//         <div className="px-4 lg:px-6 lg:mr-14 h-full">
-//           <Link
-//             href="/quote"
-//             className="bg-[#c0392b] text-white text-[0.9rem] lg:text-[1rem] font-bold px-6 lg:px-8 py-4 lg:py-5 uppercase tracking-wide flex items-center gap-1 hover:bg-[#a93226]"
-//           >
-//             Request a Quote <span><ArrowUpRight className="w-5 h-5 ml-2" /></span>
-//           </Link>
-//         </div>
-//       </div>
-
-//       {/* Mobile Menu */}
-//       {mobileOpen && (
-//         <div className="md:hidden border-t border-[#c2c2c2] bg-white">
-//           <nav className="flex flex-col px-6 py-4 text-[0.95rem] font-medium text-black uppercase">
-//             <Link href="/" className={linkClasses("/")} onClick={() => setMobileOpen(false)}>
-//               Home
-//             </Link>
-//             <Link href="/about" className={linkClasses("/about")} onClick={() => setMobileOpen(false)}>
-//               About Us
-//             </Link>
-//             <Link href="/services" className={linkClasses("/services")} onClick={() => setMobileOpen(false)}>
-//               Services
-//             </Link>
-//             <Link href="/products" className={linkClasses("/products")} onClick={() => setMobileOpen(false)}>
-//               Product
-//             </Link>
-//             <Link href="/steel-grades" className={linkClasses("/steel-grades")} onClick={() => setMobileOpen(false)}>
-//               Steel Grades
-//             </Link>
-//             <Link href="/contact" className={linkClasses("/contact")} onClick={() => setMobileOpen(false)}>
-//               Contact Us
-//             </Link>
-//             <Link
-//               href="/quote"
-//               onClick={() => setMobileOpen(false)}
-//               className="mt-4 bg-[#c0392b] text-white text-[0.9rem] font-bold px-6 py-3 uppercase tracking-wide flex items-center gap-1 hover:bg-[#a93226]"
-//             >
-//               Request a Quote <span><ArrowUpRight className="w-5 h-5 ml-2" /></span>
-//             </Link>
-//           </nav>
-//         </div>
-//       )}
-//     </header>
-//   );
-// }

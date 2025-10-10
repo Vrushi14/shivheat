@@ -163,10 +163,9 @@
 //     </>
 //   )
 // }
-
 "use client"
 import { useState } from "react"
-import { ArrowUpRight, ChevronRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import { ProductsSection } from "./products-section"
 import { motion, AnimatePresence } from "framer-motion"
@@ -232,84 +231,37 @@ export function ServicesSection() {
         className="pt-20 pb-80 bg-[#F3F3F3]"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true }}
       >
         <div className="container mx-auto px-4">
           {/* Heading */}
-          <motion.div 
-            className="flex flex-col lg:flex-row justify-between max-w-5xl items-start lg:items-center gap-6"
-            initial={{ y: 50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <motion.div
-              initial={{ x: -30, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              viewport={{ once: true }}
-            >
-              <motion.div 
-                className="text-sm border-l-[#cc3f27] border-y-0 border-r-0 px-2 border-[0.15rem] text-black font-bold mb-2"
-                initial={{ x: -20, opacity: 0 }}
-                whileInView={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.4 }}
-                viewport={{ once: true }}
-              >
+          <div className="flex flex-col lg:flex-row justify-between max-w-5xl items-start lg:items-center gap-6">
+            <div>
+              <div className="text-sm border-l-[#cc3f27] border-y-0 border-r-0 px-2 border-[0.15rem] text-black font-bold mb-2">
                 OUR SERVICES
-              </motion.div>
-              <motion.h2 
-                className="text-3xl sm:text-4xl font-bold mb-4 sm:mb-6 leading-snug sm:leading-10 tracking-wide text-gray-900"
-                initial={{ y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                viewport={{ once: true }}
-              >
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4 sm:mb-6 leading-snug sm:leading-10 tracking-wide text-gray-900">
                 Comprehensive Heat
                 <br />
                 Treatment Solutions
-              </motion.h2>
-            </motion.div>
+              </h2>
+            </div>
 
-            <motion.div 
-              className="flex gap-4 lg:gap-8 items-start lg:items-center"
-              initial={{ x: 30, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <motion.div 
-                className="hidden lg:block bg-[#CC3F27] w-[0.05rem] h-[3rem]"
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                transition={{ duration: 0.5, delay: 0.7 }}
-                viewport={{ once: true }}
-              />
-              <motion.p 
-                className="text-[#444444] max-w-lg text-base sm:text-lg leading-6"
-                initial={{ y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.8 }}
-                viewport={{ once: true }}
-              >
+            <div className="flex gap-4 lg:gap-8 items-start lg:items-center">
+              <div className="hidden lg:block bg-[#CC3F27] w-[0.05rem] h-[3rem]" />
+              <p className="text-[#444444] max-w-lg text-base sm:text-lg leading-6">
                 We offer a full range of metallurgical services designed to
                 enhance durability, strength, and metallurgical integrity.
-              </motion.p>
-            </motion.div>
-          </motion.div>
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Service Tabs */}
-        <motion.div 
-          className="mt-8 border-y border-[#666666] overflow-x-auto"
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.9 }}
-          viewport={{ once: true }}
-        >
+        <div className="mt-8 border-y border-[#666666] overflow-x-auto">
           <div className="flex min-w-max container mx-auto px-4 gap-4 sm:gap-8">
-            {Object.keys(servicesData).map((service, index) => (
+            {Object.keys(servicesData).map((service) => (
               <motion.button
                 key={service}
                 onClick={() => setActiveService(service)}
@@ -318,113 +270,58 @@ export function ServicesSection() {
                     ? "bg-[#CC3F27] text-white"
                     : "text-black hover:bg-gray-100"
                 }`}
-                initial={{ y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.4, delay: 1 + index * 0.1 }}
-                viewport={{ once: true }}
                 whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
               >
                 {service}
               </motion.button>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Service Content */}
         <AnimatePresence mode="wait">
           <motion.div 
             key={activeService}
             className="grid md:grid-cols-2 container mx-auto items-center gap-8 sm:gap-12 py-12"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
           >
-            <motion.div 
-              className="md:max-w-none md:px-0 md:mx-0 px-4"
-              initial={{ x: -30, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <motion.h3 
-                className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4 text-gray-900"
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-              >
+            <div className="md:max-w-none md:px-0 md:mx-0 px-4">
+              <h3 className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4 text-gray-900">
                 {currentService.title}
-              </motion.h3>
-              <motion.h4 
-                className="text-lg sm:text-3xl text-black mb-4 sm:mb-6"
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-              >
+              </h3>
+              <h4 className="text-lg sm:text-3xl text-black mb-4 sm:mb-6">
                 {currentService.subtitle}
-              </motion.h4>
-              <motion.p 
-                className="text-[#444444] leading-7 sm:leading-8 mb-6 sm:mb-8 text-sm sm:text-base"
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-              >
+              </h4>
+              <p className="text-[#444444] leading-7 sm:leading-8 mb-6 sm:mb-8 text-sm sm:text-base">
                 {currentService.description}
-              </motion.p>
+              </p>
 
-              <motion.ul 
-                className="space-y-3 mb-6 sm:mb-8"
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.6 }}
-              >
+              <ul className="space-y-3 mb-6 sm:mb-8">
                 {currentService.benefits.map((benefit: string, index: number) => (
-                  <motion.li 
+                  <li 
                     key={index} 
                     className="flex items-center text-gray-600"
-                    initial={{ x: -20, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.4, delay: 0.7 + index * 0.1 }}
-                    whileHover={{ x: 5 }}
                   >
-                    <motion.div 
-                      className="w-2.5 h-2.5 bg-[#007E40] rounded-full mr-3"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ duration: 0.3, delay: 0.8 + index * 0.1 }}
-                    ></motion.div>
+                    <div className="w-2.5 h-2.5 bg-[#007E40] rounded-full mr-3"></div>
                     {benefit}
-                  </motion.li>
+                  </li>
                 ))}
-              </motion.ul>
+              </ul>
 
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 1 }}
+              <motion.button 
+                className="border-[#666666] font-medium text-sm sm:text-base flex items-center gap-6 sm:gap-10 px-6 sm:px-8 py-2.5 sm:py-3 border hover:bg-gray-100 bg-transparent cursor-pointer text-black"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.2 }}
               >
-                <motion.button 
-                  className="border-[#666666] font-medium text-sm sm:text-base flex items-center gap-6 sm:gap-10 px-6 sm:px-8 py-2.5 sm:py-3 border hover:bg-gray-100 bg-transparent cursor-pointer text-black"
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  READ MORE
-                  <motion.div
-                    animate={{ x: [0, 3, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <ArrowUpRight className="w-5 h-5 ml-4 text-[#cc3f27]" />
-                  </motion.div>
-                </motion.button>
-              </motion.div>
-            </motion.div>
-            <motion.div
-              initial={{ x: 30, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              whileHover={{ scale: 1.02 }}
-            >
+                READ MORE
+                <ArrowUpRight className="w-5 h-5 ml-4 text-[#cc3f27]" />
+              </motion.button>
+            </div>
+            <div>
               <Image
                 src={currentService.image}
                 alt="Metal components"
@@ -432,7 +329,7 @@ export function ServicesSection() {
                 height={570}
                 className="rounded-none w-full h-auto"
               />
-            </motion.div>
+            </div>
           </motion.div>
         </AnimatePresence>
       </motion.section>
