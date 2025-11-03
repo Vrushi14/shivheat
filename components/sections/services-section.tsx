@@ -11,7 +11,7 @@
 //     description: "Enhance wear resistance and dimensional accuracy with our advanced vacuum hardening process. Ideal for high-precision parts, this treatment delivers uniform hardness without oxidation – perfect for aerospace, die, and tool components.",
 //     benefits: [
 //       "No surface scaling or decarburization",
-//       "Minimal distortion, even in complex shapes", 
+//       "Minimal distortion, even in complex shapes",
 //       "Ideal for low alloy tool steels"
 //     ],
 //     image: "/section-products.png"
@@ -68,7 +68,7 @@
 //               Treatment Solutions
 //             </h2>
 //           </div>
-          
+
 //           <div className="flex gap-8 items-center " >
 //             <div className=" bg-[#CC3F27] w-[0.05rem] h-[3rem] "></div>
 //             <p className="text-[#444444] max-w-lg text-lg leading-6 ">
@@ -88,7 +88,7 @@
 //               Treatment Solutions
 //             </h2>
 //           </div>
-          
+
 //           <div className="flex gap-8 items-center " >
 //             <div className=" bg-[#CC3F27] w-[0.05rem] h-[3rem] "></div>
 //             <p className="text-[#444444] max-w-lg text-lg leading-6 ">
@@ -103,12 +103,12 @@
 //           <div className="flex flex-wrap   gap-16 border-y border-[#666666] ">
 //             <div className=" container mx-auto">
 //                   {Object.keys(servicesData).map((service) => (
-//               <button 
+//               <button
 //                 key={service}
 //                 onClick={() => setActiveService(service)}
 //                 className={`px-10  py-6 cursor-pointer text-xl font-medium ${
-//                   activeService === service 
-//                     ? "bg-[#CC3F27] text-white" 
+//                   activeService === service
+//                     ? "bg-[#CC3F27] text-white"
 //                     : "text-black hover:bg-gray-100"
 //                 } ${service === "Annealing" ? "px-8" : ""}`}
 //               >
@@ -116,7 +116,7 @@
 //               </button>
 //             ))}
 //             </div>
-          
+
 //           </div>
 
 //           {/* Service Content */}
@@ -154,21 +154,22 @@
 //           </div>
 //         </div>
 //       </div>
-      
+
 //     </section>
 //     <div className=" -mt-80">
 //       <ProductsSection/>
 //     </div>
-    
+
 //     </>
 //   )
 // }
-"use client"
-import { useState } from "react"
-import { ArrowUpRight } from "lucide-react"
-import Image from "next/image"
-import { ProductsSection } from "./products-section"
-import { motion, AnimatePresence } from "framer-motion"
+"use client";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ProductsSection } from "./products-section";
+import { motion, AnimatePresence } from "framer-motion";
 
 const servicesData = {
   "Vacuum Hardening": {
@@ -182,6 +183,7 @@ const servicesData = {
       "Ideal for low alloy tool steels",
     ],
     image: "/hardening.svg",
+    link: "/services/vacuum-hardening",
   },
   "Vacuum Tempering": {
     title: "Vacuum Tempering",
@@ -194,6 +196,7 @@ const servicesData = {
       "Enhanced mechanical properties",
     ],
     image: "/tempering.svg",
+    link: "/services/vacuum-tempering",
   },
   "Stress Relieving": {
     title: "Stress Relieving",
@@ -206,6 +209,7 @@ const servicesData = {
       "Extended component lifespan",
     ],
     image: "/releiving.svg",
+    link: "/services/stress-relieving",
   },
   Annealing: {
     title: "Annealing",
@@ -218,16 +222,18 @@ const servicesData = {
       "Reduced hardness for easier processing",
     ],
     image: "/annealing.svg",
+    link: "/services/annealing",
   },
-}
+};
 
 export function ServicesSection() {
-  const [activeService, setActiveService] = useState("Vacuum Hardening")
-  const currentService = servicesData[activeService as keyof typeof servicesData]
+  const [activeService, setActiveService] = useState("Vacuum Hardening");
+  const currentService =
+    servicesData[activeService as keyof typeof servicesData];
 
   return (
     <>
-      <motion.section 
+      <motion.section
         className="pt-20 pb-80 bg-[#F3F3F3]"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -281,7 +287,7 @@ export function ServicesSection() {
 
         {/* Service Content */}
         <AnimatePresence mode="wait">
-          <motion.div 
+          <motion.div
             key={activeService}
             className="grid md:grid-cols-2 container mx-auto items-center gap-8 sm:gap-12 py-12"
             initial={{ opacity: 0 }}
@@ -301,25 +307,26 @@ export function ServicesSection() {
               </p>
 
               <ul className="space-y-3 mb-6 sm:mb-8">
-                {currentService.benefits.map((benefit: string, index: number) => (
-                  <li 
-                    key={index} 
-                    className="flex items-center text-gray-600"
-                  >
-                    <div className="w-2.5 h-2.5 bg-[#007E40] rounded-full mr-3"></div>
-                    {benefit}
-                  </li>
-                ))}
+                {currentService.benefits.map(
+                  (benefit: string, index: number) => (
+                    <li key={index} className="flex items-center text-gray-600">
+                      <div className="w-2.5 h-2.5 bg-[#007E40] rounded-full mr-3"></div>
+                      {benefit}
+                    </li>
+                  )
+                )}
               </ul>
 
-              <motion.button 
-                className="border-[#666666] font-medium text-sm sm:text-base flex items-center gap-6 sm:gap-10 px-6 sm:px-8 py-2.5 sm:py-3 border hover:bg-gray-100 bg-transparent cursor-pointer text-black"
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.2 }}
-              >
-                READ MORE
-                <ArrowUpRight className="w-5 h-5 ml-4 text-[#cc3f27]" />
-              </motion.button>
+              <Link href={currentService.link}>
+                <motion.button
+                  className="border-[#666666] font-medium text-sm sm:text-base flex items-center gap-6 sm:gap-10 px-6 sm:px-8 py-2.5 sm:py-3 border hover:bg-gray-100 bg-transparent cursor-pointer text-black"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  READ MORE
+                  <ArrowUpRight className="w-5 h-5 ml-4 text-[#cc3f27]" />
+                </motion.button>
+              </Link>
             </div>
             <div>
               <Image
@@ -339,5 +346,5 @@ export function ServicesSection() {
         <ProductsSection />
       </div>
     </>
-  )
+  );
 }

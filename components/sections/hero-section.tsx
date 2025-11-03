@@ -47,6 +47,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export function HeroSection() {
   return (
@@ -119,43 +120,47 @@ export function HeroSection() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 1.5 }}
           >
-            <motion.button
-              className="bg-[#CC3F27] flex justify-center items-center gap-4 font-bold rounded-[0rem] text-white px-6 py-4 font-helvetica-neue text-sm sm:text-[0.875rem]"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-            >
-              Explore Our Services
-              <motion.span
-                animate={{ x: [0, 3, 0] }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+            <Link href="/services/annealing">
+              <motion.button
+                className="bg-[#CC3F27] flex justify-center items-center gap-4 font-bold rounded-[0rem] text-white px-6 py-4 font-helvetica-neue text-sm sm:text-[0.875rem] cursor-pointer"
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
               >
-                <ArrowUpRight className="w-5 h-5" />
-              </motion.span>
-            </motion.button>
-            <motion.button
-              className="bg-white flex justify-center items-center gap-4 font-bold rounded-[0rem] text-[#cc3f27] px-6 py-4 font-helvetica-neue text-sm sm:text-[0.875rem]"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-            >
-              Get In Touch
-              <motion.span
-                animate={{ x: [0, 3, 0] }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 0.3,
-                }}
+                Explore Our Services
+                <motion.span
+                  animate={{ x: [0, 3, 0] }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                >
+                  <ArrowUpRight className="w-5 h-5" />
+                </motion.span>
+              </motion.button>
+            </Link>
+            <Link href="/contact">
+              <motion.button
+                className="bg-white flex justify-center items-center gap-4 font-bold rounded-[0rem] text-[#cc3f27] px-6 py-4 font-helvetica-neue text-sm sm:text-[0.875rem] cursor-pointer"
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
               >
-                <ArrowUpRight className="w-5 h-5" />
-              </motion.span>
-            </motion.button>
+                Get In Touch
+                <motion.span
+                  animate={{ x: [0, 3, 0] }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 0.3,
+                  }}
+                >
+                  <ArrowUpRight className="w-5 h-5" />
+                </motion.span>
+              </motion.button>
+            </Link>
           </motion.div>
         </motion.div>
       </div>

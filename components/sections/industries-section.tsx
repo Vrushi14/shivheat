@@ -1,8 +1,10 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card"
-import Image from "next/image"
-import { motion } from "framer-motion"
+import { Card, CardContent } from "@/components/ui/card";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef } from "react";
 
 const industries = [
   {
@@ -92,11 +94,27 @@ const industries = [
     answer:
       "Surgical tools, orthopedic implants, and precision stainless components are heat treated for durability, strength, and corrosion resistance.",
   },
-]
+];
 
 export function IndustriesSection() {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: "left" | "right") => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 400;
+      const newScrollLeft =
+        scrollContainerRef.current.scrollLeft +
+        (direction === "left" ? -scrollAmount : scrollAmount);
+
+      scrollContainerRef.current.scrollTo({
+        left: newScrollLeft,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
-    <motion.section 
+    <motion.section
       className="py-16 sm:py-20 bg-white"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
@@ -121,63 +139,87 @@ export function IndustriesSection() {
           </p>
         </div>
 
-        {/* Cards */}
-        <div className="overflow-x-auto pb-4 scrollbar-hide [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          <div className="inline-grid grid-rows-2 grid-flow-col gap-6 min-w-full">
-            {industries.map((industry, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ y: -8 }}
-                transition={{ duration: 0.2 }}
-                className="w-[calc(38.333%-1rem)] min-w-[350px] sm:min-w-[380px]"
-              >
-                <Card className="border py-2 rounded-none border-gray-200 hover:shadow-lg transition-shadow duration-300 h-full">
-                  <CardContent className="px-0 h-full flex flex-col">
-                    <h3 className="px-4  sm:m-6 font-bold text-[#000000] text-sm sm:text-base lg:text-[1rem] whitespace-pre-line border-l-[3px] border-[#cc3f27] ">
-                      {industry.name}
-                    </h3>
+        {/* Cards with Navigation */}
+        <div className="relative">
+          {/* Left Button */}
+          <button
+            onClick={() => scroll("left")}
+            className="absolute -left-2 top-[38%] -translate-y-1/2 z-10 bg-white/90 hover:bg-white border border-gray-300 rounded-full p-2 sm:p-3 shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer"
+            aria-label="Scroll left"
+          >
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-[#cc3f27]" />
+          </button>
 
-                    <div className="my-2 sm:my-3 px-4 sm:px-6">
-                      <Image
-                        src={industry.image || "/placeholder.svg"}
-                        alt={industry.alt}
-                        width={407}
-                        height={213}
-                        className="w-full h-40 sm:h-48 md:h-52 lg:h-56 object-cover"
-                      />
-                    </div>
+          {/* Right Button */}
+          <button
+            onClick={() => scroll("right")}
+            className="absolute -right-10 top-[38%] -translate-y-1/2 z-10 bg-white/90 hover:bg-white border border-gray-300 rounded-full p-2 sm:p-3 shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer"
+            aria-label="Scroll right"
+          >
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-[#cc3f27]" />
+          </button>
 
-                    <div className="border-1 relative border-[#666666]">
-                      <div className="absolute right-0 -top-[3px] w-10 h-[3px] bg-[#cc3f27]"></div>
-                    </div>
+          {/* Scrollable Container */}
+          <div
+            ref={scrollContainerRef}
+            className="overflow-x-auto pb-4 scrollbar-hide [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-12"
+          >
+            <div className="inline-grid grid-rows-2 grid-flow-col gap-6 min-w-full">
+              {industries.map((industry, index) => (
+                <motion.div
+                  key={index}
+                  whileHover={{ y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="w-[calc(33.333%-1rem)] min-w-[300px] sm:min-w-[380px]"
+                >
+                  <Card className="border py-2 rounded-none border-gray-200 hover:shadow-lg transition-shadow duration-300 h-full">
+                    <CardContent className="px-0 h-full flex flex-col">
+                      <h3 className="px-4  sm:m-6 font-bold text-[#000000] text-sm sm:text-base lg:text-[1rem] whitespace-pre-line border-l-[3px] border-[#cc3f27] ">
+                        {industry.name}
+                      </h3>
 
-                    <div className="flex flex-col gap-2 flex-grow">
-                      <div className="min-h-0 lg:min-h-[160px]">
-                        {industry.title && (
-                          <p className="text-[#000000] mt-4 px-4 sm:px-6 py-2 text-sm font-bold  sm:text-md ">
-                            {industry.title}
+                      <div className="my-2 sm:my-3 px-4 sm:px-6">
+                        <Image
+                          src={industry.image || "/placeholder.svg"}
+                          alt={industry.alt}
+                          width={407}
+                          height={213}
+                          className="w-full h-40 sm:h-48 md:h-52 lg:h-56 object-cover"
+                        />
+                      </div>
+
+                      <div className="border-1 relative border-[#666666]">
+                        <div className="absolute right-0 -top-[3px] w-10 h-[3px] bg-[#cc3f27]"></div>
+                      </div>
+
+                      <div className="flex flex-col gap-2 flex-grow">
+                        <div className="min-h-0 lg:min-h-[160px]">
+                          {industry.title && (
+                            <p className="text-[#000000] mt-4 px-4 sm:px-6 py-2 text-sm font-bold  sm:text-md ">
+                              {industry.title}
+                            </p>
+                          )}
+                          <p className="text-[#444444]  px-4 sm:px-6 py-2 text-sm sm:text-base mb-4">
+                            {industry.description}
                           </p>
-                        )}
-                        <p className="text-[#444444]  px-4 sm:px-6 py-2 text-sm sm:text-base mb-4">
-                          {industry.description}
-                        </p>
+                        </div>
+                        <div>
+                          <p className="font-bold text-base sm:text-lg px-4 sm:px-6 text-[#000000]">
+                            {industry.question}
+                          </p>
+                          <p className="text-[#444444] px-4 sm:px-6 pb-4 text-sm sm:text-base">
+                            {industry.answer}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="font-bold text-base sm:text-lg px-4 sm:px-6 text-[#000000]">
-                          {industry.question}
-                        </p>
-                        <p className="text-[#444444] px-4 sm:px-6 pb-4 text-sm sm:text-base">
-                          {industry.answer}
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
     </motion.section>
-  )
+  );
 }

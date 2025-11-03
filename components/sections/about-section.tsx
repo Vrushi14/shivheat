@@ -89,9 +89,9 @@ export function AboutSection() {
       viewport={{ once: true }}
     >
       <div className="container lg:max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-center">
-          {/* Wistia Video (replaces Image) */}
-          <div className="bg-[#f5f5f5] border border-[#d9d9d9] flex justify-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-start">
+          {/* Wistia Video - Fixed on scroll for desktop */}
+          <div className="md:sticky md:top-8 bg-[#f5f5f5] border border-[#d9d9d9] flex justify-center">
             <div className="w-full max-w-[400px] md:max-w-full aspect-video">
               <iframe
                 src="https://fast.wistia.net/embed/iframe/5zyaz6evqq"
@@ -105,7 +105,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Content */}
+          {/* Content - Scrollable */}
           <div>
             <div className="text-xs sm:text-sm border-l-[#cc3f27] border-y-0 border-r-0 px-2 border-[0.3rem] text-black font-bold mb-2">
               ABOUT SHIV HEAT TECH BHARAT PVT LTD

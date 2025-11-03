@@ -201,6 +201,7 @@ export function Header() {
               Contact Us
             </Link>
           </motion.div>
+         
         </nav>
 
         {/* CTA Button */}
@@ -308,7 +309,8 @@ export function Header() {
               {[
                 { href: "/products", label: "Product" },
                 { href: "/steel-grades", label: "Steel Grades" },
-                { href: "/contact", label: "Contact Us" }
+                { href: "/contact", label: "Contact Us" },
+                { href: "/quote", label: "Request a Quote" }
               ].map((item) => (
                 <Link 
                   key={item.href}
@@ -319,14 +321,6 @@ export function Header() {
                   {item.label}
                 </Link>
               ))}
-              
-              <Link
-                href="/quote"
-                onClick={() => setMobileOpen(false)}
-                className="mt-4 bg-[#c0392b] text-white text-[0.9rem] font-bold px-6 py-3 uppercase tracking-wide flex items-center gap-1 hover:bg-[#a93226]"
-              >
-                Request a Quote <span><ArrowUpRight className="w-5 h-5 ml-2" /></span>
-              </Link>
             </motion.nav>
           </motion.div>
         )}
