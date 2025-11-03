@@ -73,11 +73,9 @@
 //     </section>
 //   )
 // }
-
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -92,15 +90,19 @@ export function AboutSection() {
     >
       <div className="container lg:max-w-7xl mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-center">
-          {/* Image */}
+          {/* Wistia Video (replaces Image) */}
           <div className="bg-[#f5f5f5] border border-[#d9d9d9] flex justify-center">
-            <Image
-              src="/about-machine.png"
-              alt="Heat treatment equipment"
-              width={552}
-              height={552}
-              className="w-full h-auto max-w-[400px] md:max-w-full object-contain"
-            />
+            <div className="w-full max-w-[400px] md:max-w-full aspect-video">
+              <iframe
+                src="https://fast.wistia.net/embed/iframe/5zyaz6evqq"
+                allow="autoplay; fullscreen"
+                allowTransparency={true}
+                frameBorder="0"
+                scrolling="no"
+                className="w-full h-full rounded-lg"
+              ></iframe>
+              <script src="https://fast.wistia.net/assets/external/E-v1.js" async></script>
+            </div>
           </div>
 
           {/* Content */}

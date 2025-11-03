@@ -1,44 +1,61 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Download, Plus, X } from "lucide-react"
-import Link from "next/link"
-import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Download, Plus, X } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface ServiceData {
-  title: string
-  banner: string
-  subtitle: string
-  description: string
-  additionalInfo: string
-  processTitle: string
-  processSubtitle: string
-  processDescription: string
-  processDetails: string
-  benefits: string[]
-  conclusion: string
-  industries: string[]
+  title: string;
+  banner: string;
+  subtitle: string;
+  description: string;
+  additionalInfo: string;
+  processTitle: string;
+  processSubtitle: string;
+  processDescription: string;
+  processDetails: string;
+  benefits: string[];
+  conclusion: string;
+  industries: string[];
   faqs: Array<{
-    question: string
-    answer: string
-  }>
+    question: string;
+    answer: string;
+  }>;
 }
 
 interface ServiceTemplateProps {
-  data: ServiceData
+  data: ServiceData;
 }
 
 export default function ServiceTemplate({ data }: ServiceTemplateProps) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const services = [
-    { name: "Vacuum Hardening", active: data.title.includes("VACUUM HARDENING"), href: "/services/vacuum-hardening" },
-    { name: "Vacuum Tempering", active: data.title.includes("VACUUM TEMPERING"), href: "/services/vacuum-tempering" },
-    { name: "Stress Relieving", active: data.title.includes("STRESS RELIEVING"), href: "/services/stress-relieving" },
-    { name: "Annealing", active: data.title.includes("ANNEALING"), href: "/services/annealing" },
-  ]
+    {
+      name: "Vacuum Hardening",
+      active: data.title.includes("VACUUM HARDENING"),
+      href: "/services/vacuum-hardening",
+    },
+    {
+      name: "Vacuum Tempering",
+      active: data.title.includes("VACUUM TEMPERING"),
+      href: "/services/vacuum-tempering",
+    },
+    {
+      name: "Stress Relieving",
+      active: data.title.includes("STRESS RELIEVING"),
+      href: "/services/stress-relieving",
+    },
+    {
+      name: "Annealing",
+      active: data.title.includes("ANNEALING"),
+      href: "/services/annealing",
+    },
+  ];
 
   return (
     <>
@@ -65,7 +82,9 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               {/* Services Menu */}
               <Card className="p-0 rounded-none border-[#B5B5B5] shadow-none overflow-hidden">
                 <div className="bg-[#CC3F27] text-white p-4 sm:p-6">
-                  <h3 className="text-xl sm:text-2xl md:text-[2rem] font-medium">Services</h3>
+                  <h3 className="text-xl sm:text-2xl md:text-[2rem] font-medium">
+                    Services
+                  </h3>
                 </div>
                 <div>
                   {services.map((service, index) => (
@@ -87,11 +106,14 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               {/* Download Brochure */}
               <Card className="p-0 shadow-none border-[#b5b5b5] rounded-none overflow-hidden">
                 <div className="bg-[#cc3f27] text-white p-4 sm:p-6">
-                  <h3 className="text-xl sm:text-2xl md:text-[2rem] font-medium">Download Brochure</h3>
+                  <h3 className="text-xl sm:text-2xl md:text-[2rem] font-medium">
+                    Download Brochure
+                  </h3>
                 </div>
                 <div className="p-4 sm:p-6">
                   <p className="text-[#444444] border-b pb-4 sm:pb-6 border-[#cdcdcd] font-normal tracking-tight text-base sm:text-lg md:text-2xl mb-4">
-                    Please download our document to see specific data of the service and how we work.
+                    Please download our document to see specific data of the
+                    service and how we work.
                   </p>
                   <Button
                     variant="outline"
@@ -107,12 +129,12 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-8">
               {/* Service Image */}
-              <div className="w-full h-56 sm:h-72 md:h-88 bg-[#D9D9D9] flex items-center justify-center overflow-hidden rounded-lg">
-                <div
-                  className="w-full h-full bg-cover bg-center transition-transform duration-300 hover:scale-105"
-                  style={{
-                    backgroundImage: `url('${data.banner}')`,
-                  }}
+              <div className="w-full h-56 sm:h-72 md:h-88 bg-[#D9D9D9] flex items-center justify-center overflow-hidden rounded-lg relative">
+                <Image
+                  src={data.banner}
+                  alt="Service Banner"
+                  fill
+                  className="object-cover"
                 />
               </div>
 
@@ -123,7 +145,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                     .replace(/VACUUM |STRESS /, "")
                     .replace(
                       /HARDENING|TEMPERING|RELIEVING|ANNEALING/,
-                      (match) => match.charAt(0) + match.slice(1).toLowerCase(),
+                      (match) => match.charAt(0) + match.slice(1).toLowerCase()
                     )}
                 </h2>
                 <h3 className="text-lg sm:text-2xl md:text-[2rem] font-normal text-[#000000] mb-4 sm:mb-6">
@@ -159,9 +181,14 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                 {/* Benefits List */}
                 <ul className="space-y-2 sm:space-y-3 mb-5 sm:mb-6">
                   {data.benefits.map((benefit, index) => (
-                    <li key={index} className="flex items-center gap-2 sm:gap-3">
+                    <li
+                      key={index}
+                      className="flex items-center gap-2 sm:gap-3"
+                    >
                       <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#007E40]" />
-                      <span className="text-[#000000] leading-6 sm:leading-8 text-sm sm:text-base">{benefit}</span>
+                      <span className="text-[#000000] leading-6 sm:leading-8 text-sm sm:text-base">
+                        {benefit}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -182,9 +209,14 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
 
                 <ul className="space-y-2 sm:space-y-3">
                   {data.industries.map((industry, index) => (
-                    <li key={index} className="flex items-center gap-2 sm:gap-3">
+                    <li
+                      key={index}
+                      className="flex items-center gap-2 sm:gap-3"
+                    >
                       <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#007E40]" />
-                      <span className="text-gray-700 text-sm sm:text-base">{industry}</span>
+                      <span className="text-gray-700 text-sm sm:text-base">
+                        {industry}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -197,7 +229,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                     .replace(/VACUUM |STRESS /, "")
                     .replace(
                       /HARDENING|TEMPERING|RELIEVING|ANNEALING/,
-                      (match) => match.charAt(0) + match.slice(1).toLowerCase(),
+                      (match) => match.charAt(0) + match.slice(1).toLowerCase()
                     )}{" "}
                   - Frequently Asked Questions (FAQs)
                 </h2>
@@ -206,10 +238,14 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                   {data.faqs.map((faq, index) => (
                     <div key={index} className="border overflow-hidden">
                       <button
-                        onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                        onClick={() =>
+                          setOpenFaq(openFaq === index ? null : index)
+                        }
                         className="w-full p-3 sm:p-4 text-left bg-[#F6F6F6] hover:bg-gray-100 transition-colors flex items-center justify-between border-t cursor-pointer"
                       >
-                        <span className="font-normal text-sm sm:text-base text-[#000000]">{faq.question}</span>
+                        <span className="font-normal text-sm sm:text-base text-[#000000]">
+                          {faq.question}
+                        </span>
                         {openFaq === index ? (
                           <X className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 flex-shrink-0 transition-transform duration-200" />
                         ) : (
@@ -218,7 +254,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       </button>
                       <AnimatePresence>
                         {openFaq === index && (
-                          <motion.div 
+                          <motion.div
                             className="bg-[#F6F6F6] border-t border-[#B5B5B5] overflow-hidden"
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
@@ -240,5 +276,5 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
         </div>
       </section>
     </>
-  )
+  );
 }
