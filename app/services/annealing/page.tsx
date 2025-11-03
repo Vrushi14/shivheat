@@ -4,7 +4,8 @@ import { Header } from "@/components/layout/header"
 import ServiceTemplate from "@/components/templates/service-template"
 
 const annealingData = {
-  title: "ANNEALING SEVICE",
+  title: "ANNEALING SERVICE",
+  banner: "/annealing-banner.jpg",
   subtitle: "Softening and Improving Material Properties",
   description:
     "Our annealing services provide controlled heating and cooling to soften materials, improve ductility, and refine grain structure. This process enhances machinability and prepares materials for further processing or forming operations.",

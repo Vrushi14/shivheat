@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion"
 
 interface ServiceData {
   title: string
+  banner: string
   subtitle: string
   description: string
   additionalInfo: string
@@ -110,7 +111,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                 <div
                   className="w-full h-full bg-cover bg-center transition-transform duration-300 hover:scale-105"
                   style={{
-                    backgroundImage: "url('/vacuum-hardening-furnace-industrial-equipment.jpg')",
+                    backgroundImage: `url('${data.banner}')`,
                   }}
                 />
               </div>

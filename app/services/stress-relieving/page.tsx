@@ -5,6 +5,7 @@ import ServiceTemplate from "@/components/templates/service-template"
 
 const stressRelievingData = {
   title: "STRESS RELIEVING",
+  banner: "/relieving-banner.jpg",
   subtitle: "Restore Dimensional Stability, Reduce Internal Stress, Improve Performance",
   description:
     "Our stress relieving services eliminate internal stresses that develop during manufacturing processes such as machining, welding, or forming. This treatment prevents distortion and cracking while improving dimensional stability.",

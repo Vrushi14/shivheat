@@ -32,7 +32,7 @@ export function ProductsSection() {
             <Card className="py-0 rounded-none border-0 shadow-none overflow-hidden cursor-pointer ">
               <div className="relative h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px]">
                 <Image
-                  src="/industrial-metal-parts-and-components.png"
+                  src="/catered.svg"
                   alt="Products catered"
                   fill
                   className="object-cover transition-transform duration-500 hover:scale-105"
@@ -62,7 +62,7 @@ export function ProductsSection() {
             <Card className="py-0 rounded-none border-0 shadow-none overflow-hidden cursor-pointer">
               <div className="relative h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px]">
                 <Image
-                  src="/steel-industrial-machinery-parts.png"
+                  src="/steel-grades-we-treat.svg"
                   alt="Steel grades we treat"
                   fill
                   className="object-cover transition-transform duration-500 hover:scale-105"

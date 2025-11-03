@@ -53,7 +53,7 @@ export function Header() {
           whileHover={{ scale: 1.05 }}
         >
           <Image 
-            src="/logo-header.png" 
+            src="/logosvg.svg" 
             alt="Shiv Heat Tech" 
             width={183}
             height={79}

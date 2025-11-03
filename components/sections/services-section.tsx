@@ -181,7 +181,7 @@ const servicesData = {
       "Minimal distortion, even in complex shapes",
       "Ideal for low alloy tool steels",
     ],
-    image: "/section-products.png",
+    image: "/hardening.svg",
   },
   "Vacuum Tempering": {
     title: "Vacuum Tempering",
@@ -193,7 +193,7 @@ const servicesData = {
       "Reduced risk of cracking and distortion",
       "Enhanced mechanical properties",
     ],
-    image: "/section-products.png",
+    image: "/tempering.svg",
   },
   "Stress Relieving": {
     title: "Stress Relieving",
@@ -205,7 +205,7 @@ const servicesData = {
       "Prevents warping and cracking",
       "Extended component lifespan",
     ],
-    image: "/section-products.png",
+    image: "/releiving.svg",
   },
   Annealing: {
     title: "Annealing",
@@ -217,7 +217,7 @@ const servicesData = {
       "Refined grain structure",
       "Reduced hardness for easier processing",
     ],
-    image: "/section-products.png",
+    image: "/annealing.svg",
   },
 }
 

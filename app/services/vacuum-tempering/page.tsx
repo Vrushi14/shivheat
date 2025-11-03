@@ -5,6 +5,7 @@ import ServiceTemplate from "@/components/templates/service-template"
 
 const vacuumTemperingData = {
   title: "VACUUM TEMPERING",
+  banner: "/tempering-banner.jpg",
   subtitle: "Precision Temperature Control for Optimal Performance",
   description:
     "Our vacuum tempering services provide precise temperature control in a controlled atmosphere, ensuring optimal mechanical properties while maintaining surface quality. This process reduces brittleness and internal stresses in hardened steel components.",

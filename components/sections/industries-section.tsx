@@ -6,8 +6,9 @@ import { motion } from "framer-motion"
 
 const industries = [
   {
-    title: "HEAT TREATMENT FOR\nAUTOMOTIVE COMPONENTS",
-    image: "/car-accessories.png",
+    name: "AEROSPACE",
+    title: "Strength That Soars Beyond Limits",
+    image: "/aerospace.svg",
     alt: "Automotive components",
     description:
       "We offer advanced heat treatment services for automotive parts such as gears, shafts, and fasteners to enhance durability, wear resistance, and fatigue life. Trusted by OEMs and tier-one suppliers across the Indian automotive industry.",
@@ -16,54 +17,80 @@ const industries = [
       "We specialize in hardening components such as camshafts, differential gears, drive shafts to meet performance demands.",
   },
   {
-    title: "PRECISION THERMAL PROCESSING\nFOR AEROSPACE PARTS",
-    image: "/airplane.png",
+    name: "ELECTRONICS",
+    title: "Precision Metallurgy for High-Tech Applications",
+    image: "/defense.svg",
     alt: "Aerospace industry",
     description:
-      "Shiv Heat Tech provides high-precision vacuum and cryogenic treatment for aerospace components requiring exceptional strength, dimensional stability, tolerances, and structural integrity for critical parts. Ideal for turbines, landing gear, engine components, and aerospace fasteners.",
-    question: "What aerospace components benefit from heat treatment?",
+      "Every microcomponent in the electronics industry depends on metallurgical accuracy. Controlled vacuum annealing enhances conductivity and prevents contamination, ensuring stable performance for connectors, sensors, and precision housings.",
+    question: "Which electronic parts require heat treatment?",
     answer:
-      "Landing gear, structural fasteners, high-speed bearings are commonly treated to ensure flight reliability.",
+      "Connectors, metallic housings, and sensor components are treated to maintain dimensional stability and improve thermal performance.",
   },
   {
-    title: "INDUSTRIAL HEAT TREATMENT FOR\nHEAVY ENGINEERING",
-    image: "/gears-cogwheels.png",
+    name: "DEFENSE",
+    title: "Reliability Forged for Critical Missions",
+    image: "/electronics.svg",
     alt: "Heavy engineering components",
     description:
-      "We deliver robust thermal processing for large-scale components in the heavy engineering sector. Processes like vacuum hardening enhance wear resistance, structural stability and fatigue life. Perfect for industrial shafts, hydraulic parts, and machine bases.",
-    question: "Which heavy engineering parts need thermal treatment?",
+      "In defence manufacturing, strength and consistency save lives. Our vacuum hardening and tempering techniques fortify mechanical assemblies and weapon components against fatigue, ensuring dependable operation in high-stress conditions.",
+    question: "What defence parts can be heat treated?",
     answer:
-      "Large gears and machine parts, and load-bearing frames benefit from normalized and stress-relieved treatments.",
+      "Weapon components, armour fittings, and mechanical linkages are treated to achieve military-grade strength and endurance.",
   },
   {
-    title: "HEAT TREATMENT SERVICES\nFOR RAILWAYS",
-    image: "/train.png",
+    name: "AGRICULTURE",
+    title: "Endurance That Works the Land",
+    image: "/agriculture.svg",
     alt: "Railway industry",
     description:
-      "Our specialized treatments enhance the durability of railway components operating under extreme stress. Processes like induction hardening and tempering improve toughness and wear resistance, crucial for brake discs, couplings, brake pads, and rolling stock axles/wheels.",
-    question: "What railway parts are typically heat treated?",
+      "Farm machinery operates under relentless wear. Through heat treatment, blades, shafts, and gear components gain the toughness and fatigue resistance needed for reliable field performance—season after season.",
+    question: "Which agricultural components are treated?",
     answer:
-      "Axles, wheels, shafts, and coupling components require heat treatment to withstand high load cycles and abrasion.",
+      "Ploughshares, blades, and transmission parts benefit from heat treatment that extends service life and improves strength.",
   },
   {
-    title: "CORROSION-RESISTANT HEAT\nTREATMENT FOR OIL & GAS",
-    image: "/oil-platform.png",
+    name: "AUTOMATIVE",
+    title: "Performance That Drives Industry Forward",
+    image: "/automative.svg",
     alt: "Oil and gas industry",
     description:
-      "We provide thermal solutions for oilfield equipment exposed to harsh pressure, salt, and corrosive conditions. Vacuum and cryogenic treatments improve corrosion resistance and mechanical properties. Suitable for valves, drilling tools, couplings, and wellhead components.",
-    question: "How does heat treatment help in oil and gas?",
+      "Automotive engineering relies on parts that endure friction, load, and time. Precision heat treatment improves wear resistance and fatigue life for gears, shafts, axles, and fasteners—ensuring consistent quality trusted by OEMs and tier-one suppliers across India.",
+    question: "Which automotive parts are heat treated?",
     answer:
-      "Corrosion resistance and corrosion resistance, extending the service life of downhole and surface equipment.",
+      "Camshafts, differential gears, and crankshafts are processed for optimal hardness and long-term reliability.",
   },
   {
-    title: "TOOL & DIE HARDENING FOR MAXIMUM\nPERFORMANCE",
-    image: "/mechanical-screws.png",
-    alt: "Precision tools and dies",
+    name: "Nuclear and Space industries",
+    image: "/nuclear-and-space.svg",
+    alt: "Oil and gas industry",
     description:
-      "Our heat treatment processes improve the hardness, toughness, and wear resistance of precision tools and dies. Ideal for cutting tools, forging dies, stamping punches, and forming tools. Processes include vacuum hardening, tempering, and cryogenic stabilization.",
+      "Our heat treatment processes improve the hardness, toughness, and wear resistance of precision tools and dies. Ideal for cutting tools, forging dies, stamping molds, and extrusion tools across all steel grades. Processes include vacuum hardening, tempering, and cryogenic stabilization.",
     question: "Why is heat treatment important for tooling?",
     answer:
-      "It helps maintain edge sharpness, prevents cracking under stress, and ensures dimensional stability in specific use.",
+      "It helps maintain edge sharpness, prevents cracking under stress, and ensures dimensional stability in repeated use.",
+  },
+  {
+    name: "CONSUMER GOODS",
+    title: "Durability Crafted for Everyday Reliability",
+    image: "/consumer-goods.svg",
+    alt: "Consumer goods",
+    description:
+      "From hand tools to appliance components, precision vacuum heat treatment enhances wear resistance, strength, and surface finish—helping consumer products last longer and perform better. Our expertise ensures consistent results for high-volume production and specialty parts alike.",
+    question: "Which consumer goods components benefit from heat treatment?",
+    answer:
+      "Blades, fasteners, and appliance fittings gain superior hardness, edge retention, and corrosion resistance through our vacuum processes.",
+  },
+  {
+    name: "MEDICAL",
+    title: "Purity and Precision in Every Component",
+    image: "/medical.svg",
+    alt: "Medical industry",
+    description:
+      "Medical devices demand a flawless finish and biocompatible strength. Our contamination-free vacuum systems ensure surgical instruments and implants meet exacting standards for cleanliness, hardness, and dimensional accuracy—critical in life-saving applications.",
+    question: "What medical components can be treated?",
+    answer:
+      "Surgical tools, orthopedic implants, and precision stainless components are heat treated for durability, strength, and corrosion resistance.",
   },
 ]
 
@@ -95,52 +122,60 @@ export function IndustriesSection() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {industries.map((industry, index) => (
-            <motion.div
-              key={index}
-              whileHover={{ y: -8 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Card className="border py-4 rounded-none border-gray-200 hover:shadow-lg transition-shadow duration-300 h-full">
-                <CardContent className="px-0 h-full flex flex-col">
-                  <h3 className="px-4 m-4 sm:m-6 font-bold text-[#000000] mb-4 text-sm sm:text-base lg:text-[1rem] whitespace-pre-line border-l-[3px] border-[#cc3f27] leading-5">
-                    {industry.title}
-                  </h3>
+        <div className="overflow-x-auto pb-4 scrollbar-hide [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div className="inline-grid grid-rows-2 grid-flow-col gap-6 min-w-full">
+            {industries.map((industry, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="w-[calc(38.333%-1rem)] min-w-[350px] sm:min-w-[380px]"
+              >
+                <Card className="border py-2 rounded-none border-gray-200 hover:shadow-lg transition-shadow duration-300 h-full">
+                  <CardContent className="px-0 h-full flex flex-col">
+                    <h3 className="px-4  sm:m-6 font-bold text-[#000000] text-sm sm:text-base lg:text-[1rem] whitespace-pre-line border-l-[3px] border-[#cc3f27] ">
+                      {industry.name}
+                    </h3>
 
-                  <div className="my-4 sm:my-6 px-4 sm:px-6">
-                    <Image
-                      src={industry.image || "/placeholder.svg"}
-                      alt={industry.alt}
-                      width={407}
-                      height={213}
-                      className="w-full h-40 sm:h-48 md:h-52 lg:h-56 object-cover"
-                    />
-                  </div>
-
-                  <div className="border-1 relative border-[#666666]">
-                    <div className="absolute right-0 -top-[3px] w-10 h-[3px] bg-[#cc3f27]"></div>
-                  </div>
-
-                  <div className="flex flex-col gap-2 flex-grow">
-                    <div className="min-h-0 lg:min-h-[160px]">
-                      <p className="text-[#444444] mt-4 px-4 sm:px-6 py-2 text-sm sm:text-base mb-4">
-                        {industry.description}
-                      </p>
+                    <div className="my-2 sm:my-3 px-4 sm:px-6">
+                      <Image
+                        src={industry.image || "/placeholder.svg"}
+                        alt={industry.alt}
+                        width={407}
+                        height={213}
+                        className="w-full h-40 sm:h-48 md:h-52 lg:h-56 object-cover"
+                      />
                     </div>
-                    <div>
-                      <p className="font-bold text-base sm:text-lg px-4 sm:px-6 text-[#000000]">
-                        {industry.question}
-                      </p>
-                      <p className="text-[#444444] px-4 sm:px-6 pb-4 text-sm sm:text-base">
-                        {industry.answer}
-                      </p>
+
+                    <div className="border-1 relative border-[#666666]">
+                      <div className="absolute right-0 -top-[3px] w-10 h-[3px] bg-[#cc3f27]"></div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+
+                    <div className="flex flex-col gap-2 flex-grow">
+                      <div className="min-h-0 lg:min-h-[160px]">
+                        {industry.title && (
+                          <p className="text-[#000000] mt-4 px-4 sm:px-6 py-2 text-sm font-bold  sm:text-md ">
+                            {industry.title}
+                          </p>
+                        )}
+                        <p className="text-[#444444]  px-4 sm:px-6 py-2 text-sm sm:text-base mb-4">
+                          {industry.description}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="font-bold text-base sm:text-lg px-4 sm:px-6 text-[#000000]">
+                          {industry.question}
+                        </p>
+                        <p className="text-[#444444] px-4 sm:px-6 pb-4 text-sm sm:text-base">
+                          {industry.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </motion.section>
