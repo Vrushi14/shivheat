@@ -118,8 +118,52 @@ import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { contactSchema, type ContactFormData } from "@/lib/validations/contact"
+import { toast } from "sonner"
+import { useState } from "react"
 
 export default function ContactPage() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
+  });
+
+  const onSubmit = async (data: ContactFormData) => {
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        toast.success("Message sent successfully! We'll get back to you soon.");
+        reset();
+      } else if (response.status === 429) {
+        toast.error("Too many requests. Please try again later.");
+      } else {
+        toast.error(result.message || "Failed to send message. Please try again.");
+      }
+    } catch (error) {
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   return (
     <div className="min-h-screen bg-white">
       <Header />
@@ -241,30 +285,69 @@ export default function ContactPage() {
                 Get in Touch
               </motion.h2>
 
-              <form className="space-y-4 sm:space-y-6 py-4 sm:py-6">
-                {[
-                  { label: "Full Name", type: "text", placeholder: "Enter your full name" },
-                  { label: "Email", type: "email", placeholder: "Enter your email address" },
-                  { label: "Subject", type: "text", placeholder: "Enter subject" }
-                ].map((field, index) => (
-                  <motion.div
-                    key={field.label}
-                    initial={{ y: 20, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                    viewport={{ once: true }}
-                  >
-                    <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
-                      {field.label}
-                    </label>
-                    <motion.input
-                      type={field.type}
-                      className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none transition-all duration-300"
-                      placeholder={field.placeholder}
-                      whileFocus={{ scale: 1.02 }}
-                    />
-                  </motion.div>
-                ))}
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6 py-4 sm:py-6">
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.5 }}
+                  viewport={{ once: true }}
+                >
+                  <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
+                    Full Name
+                  </label>
+                  <motion.input
+                    type="text"
+                    {...register("fullName")}
+                    className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none transition-all duration-300"
+                    placeholder="Enter your full name"
+                    whileFocus={{ scale: 1.02 }}
+                  />
+                  {errors.fullName && (
+                    <p className="text-red-500 text-sm mt-1">{errors.fullName.message}</p>
+                  )}
+                </motion.div>
+
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.6 }}
+                  viewport={{ once: true }}
+                >
+                  <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
+                    Email
+                  </label>
+                  <motion.input
+                    type="email"
+                    {...register("email")}
+                    className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none transition-all duration-300"
+                    placeholder="Enter your email address"
+                    whileFocus={{ scale: 1.02 }}
+                  />
+                  {errors.email && (
+                    <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+                  )}
+                </motion.div>
+
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.7 }}
+                  viewport={{ once: true }}
+                >
+                  <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
+                    Subject
+                  </label>
+                  <motion.input
+                    type="text"
+                    {...register("subject")}
+                    className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none transition-all duration-300"
+                    placeholder="Enter subject"
+                    whileFocus={{ scale: 1.02 }}
+                  />
+                  {errors.subject && (
+                    <p className="text-red-500 text-sm mt-1">{errors.subject.message}</p>
+                  )}
+                </motion.div>
 
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
@@ -277,10 +360,14 @@ export default function ContactPage() {
                   </label>
                   <motion.textarea
                     rows={5}
+                    {...register("message")}
                     className="w-full p-3 sm:p-4 bg-white focus:ring-2 focus:ring-[#CC3F27] focus:border-transparent outline-none transition-all duration-300"
                     placeholder="Enter your message"
                     whileFocus={{ scale: 1.02 }}
                   />
+                  {errors.message && (
+                    <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>
+                  )}
                 </motion.div>
 
                 <motion.div
@@ -294,8 +381,12 @@ export default function ContactPage() {
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <Button className="bg-[#CC3F27] rounded-none hover:bg-[#CC3F27] text-white px-6 sm:px-8 py-3 sm:py-6 cursor-pointer text-sm sm:text-base font-bold uppercase tracking-wide w-full sm:w-auto">
-                      SEND A MESSAGE
+                    <Button 
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="bg-[#CC3F27] rounded-none hover:bg-[#CC3F27] text-white px-6 sm:px-8 py-3 sm:py-6 cursor-pointer text-sm sm:text-base font-bold uppercase tracking-wide w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isSubmitting ? "SENDING..." : "SEND A MESSAGE"}
                     </Button>
                   </motion.div>
                 </motion.div>

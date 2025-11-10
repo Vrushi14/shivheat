@@ -45,22 +45,24 @@ export function Header() {
       {/* Top Bar */}
       <div className="flex lg:flex-row items-center justify-between mx-auto px-4 lg:px-12">
         {/* Logo */}
-        <motion.div 
-          className="flex items-center border-r lg:border-r border-[#c2c2c2] px-6 lg:px-10 py-4"
-          initial={shouldAnimate ? { x: -50, opacity: 0 } : { x: 0, opacity: 1 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: shouldAnimate ? 0.6 : 0, delay: shouldAnimate ? 0.2 : 0 }}
-          whileHover={{ scale: 1.05 }}
-        >
-          <Image 
-            src="/logosvg.svg" 
-            alt="Shiv Heat Tech" 
-            width={183}
-            height={79}
-            className="md:w-[183px] md:h-[79px] w-[120px] h-[55px] object-contain"
-            priority
-          />
-        </motion.div>
+        <Link href="/">
+          <motion.div 
+            className="flex items-center border-r lg:border-r border-[#c2c2c2] px-6 lg:px-10 py-4 cursor-pointer"
+            initial={shouldAnimate ? { x: -50, opacity: 0 } : { x: 0, opacity: 1 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: shouldAnimate ? 0.6 : 0, delay: shouldAnimate ? 0.2 : 0 }}
+            whileHover={{ scale: 1.05 }}
+          >
+            <Image 
+              src="/logosvg.svg" 
+              alt="Shiv Heat Tech" 
+              width={183}
+              height={79}
+              className="md:w-[183px] md:h-[79px] w-[120px] h-[55px] object-contain"
+              priority
+            />
+          </motion.div>
+        </Link>
 
         {/* Contact Info */}
         <motion.div 
@@ -212,7 +214,7 @@ export function Header() {
           transition={{ duration: shouldAnimate ? 0.5 : 0, delay: shouldAnimate ? 0.5 : 0 }}
         >
           <motion.div
-            whileHover={{ scale: 1.05, y: -2 }}
+            // whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.2 }}
           >

@@ -340,9 +340,9 @@ export function Footer() {
         >
           Copyright © 2025 Shiv Heat tech Bharat Pvt Ltd. All Rights Reserved
         </motion.p>
-        {/* <p className="mt-2 md:mt-0 text-center md:text-right w-full md:w-auto">
+        <p className="mt-2 md:mt-0 text-center md:text-right w-full md:w-auto">
           Design and Developed by Agnes Creative
-        </p> */}
+        </p>
       </motion.div>
     </motion.footer>
   );

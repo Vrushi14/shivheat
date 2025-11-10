@@ -63,7 +63,8 @@ const industries = [
       "Camshafts, differential gears, and crankshafts are processed for optimal hardness and long-term reliability.",
   },
   {
-    name: "Nuclear and Space industries",
+    name: "NUCLEAR AND SPACE",
+    title: "Precision for the Most Demanding Environments",
     image: "/nuclear-and-space.svg",
     alt: "Oil and gas industry",
     description:
@@ -101,7 +102,11 @@ export function IndustriesSection() {
 
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
-      const scrollAmount = 400;
+      // Calculate the width of one card plus gap
+      const cardWidth = scrollContainerRef.current.querySelector('.industry-card')?.clientWidth || 400;
+      const gap = 24; // 6 * 4px (gap-6)
+      const scrollAmount = (cardWidth + gap) * 3; // Scroll 3 cards at a time
+      
       const newScrollLeft =
         scrollContainerRef.current.scrollLeft +
         (direction === "left" ? -scrollAmount : scrollAmount);
@@ -144,7 +149,7 @@ export function IndustriesSection() {
           {/* Left Button */}
           <button
             onClick={() => scroll("left")}
-            className="absolute -left-2 top-[38%] -translate-y-1/2 z-10 bg-white/90 hover:bg-white border border-gray-300 rounded-full p-2 sm:p-3 shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer"
+            className="absolute -left-2 sm:-left-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white border border-gray-300 rounded-full p-2 sm:p-3 shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer"
             aria-label="Scroll left"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-[#cc3f27]" />
@@ -153,7 +158,7 @@ export function IndustriesSection() {
           {/* Right Button */}
           <button
             onClick={() => scroll("right")}
-            className="absolute -right-10 top-[38%] -translate-y-1/2 z-10 bg-white/90 hover:bg-white border border-gray-300 rounded-full p-2 sm:p-3 shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer"
+            className="absolute -right-2 sm:-right-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white border border-gray-300 rounded-full p-2 sm:p-3 shadow-lg transition-all duration-200 hover:scale-110 cursor-pointer"
             aria-label="Scroll right"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-[#cc3f27]" />
@@ -162,19 +167,19 @@ export function IndustriesSection() {
           {/* Scrollable Container */}
           <div
             ref={scrollContainerRef}
-            className="overflow-x-auto pb-4 scrollbar-hide [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-12"
+            className="overflow-x-auto pb-4 scrollbar-hide [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-8 sm:px-12"
           >
-            <div className="inline-grid grid-rows-2 grid-flow-col gap-6 min-w-full">
+            <div className="flex gap-6">
               {industries.map((industry, index) => (
                 <motion.div
                   key={index}
                   whileHover={{ y: -8 }}
                   transition={{ duration: 0.2 }}
-                  className="w-[calc(33.333%-1rem)] min-w-[300px] sm:min-w-[380px]"
+                  className="industry-card flex-shrink-0 w-[280px] sm:w-[340px] lg:w-[380px]"
                 >
                   <Card className="border py-2 rounded-none border-gray-200 hover:shadow-lg transition-shadow duration-300 h-full">
                     <CardContent className="px-0 h-full flex flex-col">
-                      <h3 className="px-4  sm:m-6 font-bold text-[#000000] text-sm sm:text-base lg:text-[1rem] whitespace-pre-line border-l-[3px] border-[#cc3f27] ">
+                      <h3 className="px-4 sm:px-6 font-bold text-[#000000] text-sm sm:text-base lg:text-[1rem] whitespace-pre-line border-l-[3px] border-[#cc3f27]">
                         {industry.name}
                       </h3>
 
@@ -195,11 +200,11 @@ export function IndustriesSection() {
                       <div className="flex flex-col gap-2 flex-grow">
                         <div className="min-h-0 lg:min-h-[160px]">
                           {industry.title && (
-                            <p className="text-[#000000] mt-4 px-4 sm:px-6 py-2 text-sm font-bold  sm:text-md ">
+                            <p className="text-[#000000] mt-4 px-4 sm:px-6 py-2 text-sm font-bold sm:text-md">
                               {industry.title}
                             </p>
                           )}
-                          <p className="text-[#444444]  px-4 sm:px-6 py-2 text-sm sm:text-base mb-4">
+                          <p className="text-[#444444] px-4 sm:px-6 py-2 text-sm sm:text-base mb-4">
                             {industry.description}
                           </p>
                         </div>
