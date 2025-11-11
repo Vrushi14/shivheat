@@ -71,7 +71,7 @@ export default function QuotePage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/images/shivhero.png')",
+            backgroundImage: "url('/images/shivhero.svg')",
           }}
         />
         <div className="absolute inset-0 bg-slate-900/60" />

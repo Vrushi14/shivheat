@@ -53,7 +53,7 @@ export function HeroSection() {
   return (
     <motion.section
       className="relative h-[600px] bg-cover bg-center z-10"
-      style={{ backgroundImage: "url(/images/shivhero.png)" }}
+      style={{ backgroundImage: "url(/images/shivhero.svg)" }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}

@@ -94,7 +94,7 @@ export default function AboutPage() {
         >
           <div
             className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: "url('/images/shivhero.png')" }}
+            style={{ backgroundImage: "url('/images/shivhero.svg')" }}
           />
           <div className="absolute inset-0 bg-slate-900/60" />
           <div className="relative container lg:max-w-[90rem] z-10 w-full px-4 md:px-8">
@@ -115,7 +115,7 @@ export default function AboutPage() {
           <div className="flex lg:flex-row md:flex-col sm:flex-col flex-col items-center lg:gap-10 md:gap-6 sm:gap-4 gap-4">
             <div className="bg-[#d9d9d9] h-full lg:w-auto md:w-full sm:w-full w-full sm:m-0 m-4 overflow-hidden">
               <img
-                src="/about-machine.png"
+                src="/images/about-machine.svg"
                 alt="about us"
                 className="w-full lg:w-[736px] md:w-full sm:w-full lg:h-[600px] md:h-[400px] sm:h-[300px] h-[250px] object-cover"
               />
@@ -250,10 +250,10 @@ export default function AboutPage() {
           transition={{ duration: 0.6 }}
         >
           <div className="container mx-auto lg:px-4 md:px-6 sm:px-8 px-4">
-            <div className="grid lg:grid-cols-2 md:grid-cols-1 sm:grid-cols-1 grid-cols-1 lg:gap-0 md:gap-8 sm:gap-6 gap-4 lg:items-start md:items-center sm:items-center items-center">
-              <div className=" lg:h-[478px] lg:w-[478px] md:h-[400px] md:w-[400px] sm:h-[300px] sm:w-[300px] h-[250px] w-[250px] lg:mx-0 md:mx-auto sm:mx-auto mx-auto">
+            <div className="grid lg:grid-cols-2 md:grid-cols-1 sm:grid-cols-1 grid-cols-1 lg:gap-0 md:gap-8 sm:gap-6 gap-4 lg:items-start md:items-center sm:items-center  items-center">
+              <div className=" lg:h-[478px] lg:w-[478px] md:h-[400px] md:w-[400px] sm:h-[300px] sm:w-[300px] h-[250px] w-[250px] lg:mx-0 md:mx-auto sm:mx-auto mx-auto ">
                 <Image
-                  src="/jay-prakash-mishra.svg"
+                  src="/images/about-profile.svg"
                   alt="Jay Prakash Mishra"
                   width={478}
                   height={478}

@@ -178,7 +178,7 @@ export default function ContactPage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/images/shivhero.png')",
+            backgroundImage: "url('/images/shivhero.svg')",
           }}
         />
         <div className="absolute inset-0 bg-slate-900/60" />
@@ -230,7 +230,10 @@ export default function ContactPage() {
                   },
                   {
                     title: "Phone",
-                    content: "+91 8153071978"
+                    content1: "Managing Director",
+                    content2: "+91 815 307 1978",
+                    content3: "Relationship Manager",
+                    content4: "+91 927 430 4223",
                   },
                   {
                     title: "Email",
@@ -256,6 +259,25 @@ export default function ContactPage() {
                         <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
                           www.shivheattech.com
                         </p>
+                      </div>
+                    ) : item.title === "Phone" ? (
+                      <div className="space-y-3">
+                        <div>
+                          <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                            {item.content1}
+                          </p>
+                          <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                            {item.content2}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                            {item.content3}
+                          </p>
+                          <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                            {item.content4}
+                          </p>
+                        </div>
                       </div>
                     ) : (
                       <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal mb-4 sm:mb-6 whitespace-pre-line">
@@ -395,14 +417,7 @@ export default function ContactPage() {
           </div>
 
           {/* Map / Placeholder */}
-          <motion.div 
-            className="mt-12 sm:mt-20 bg-[#d9d9d9] w-full h-64 sm:h-[450px]"
-            initial={{ y: 50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1 }}
-            viewport={{ once: true }}
-            whileHover={{ scale: 1.02 }}
-          />
+         
         </div>
       </motion.div>
 

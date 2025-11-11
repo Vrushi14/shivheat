@@ -341,7 +341,15 @@ export function Footer() {
           Copyright © 2025 Shiv Heat tech Bharat Pvt Ltd. All Rights Reserved
         </motion.p>
         <p className="mt-2 md:mt-0 text-center md:text-right w-full md:w-auto">
-          Design and Developed by Agnes Creative
+          Design and Developed by{" "}
+          <Link 
+            href="https://agnescreative.agency" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="cursor-pointer hover:underline"
+          >
+            Agnes Creative
+          </Link>
         </p>
       </motion.div>
     </motion.footer>

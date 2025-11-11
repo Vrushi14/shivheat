@@ -63,7 +63,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
       <section className="relative h-60 md:h-80 lg:h-96 bg-slate-900 flex items-center justify-center">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/shivhero.png')" }}
+          style={{ backgroundImage: "url('/images/shivhero.svg')" }}
         />
         <div className="absolute inset-0 bg-slate-900/60" />
         <div className="relative container lg:max-w-[90rem] z-10 w-full px-4 md:px-8">
@@ -78,7 +78,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Sidebar */}
-            <div className="lg:col-span-1 space-y-8 sm:space-y-10 lg:sticky lg:top-8 lg:self-start">
+            <div className="lg:col-span-1 space-y-8 sm:space-y-10 lg:sticky lg:-top-40 lg:self-start">
               {/* Services Menu */}
               <Card className="p-0 rounded-none border-[#B5B5B5] shadow-none overflow-hidden">
                 <div className="bg-[#CC3F27] text-white p-4 sm:p-6">
@@ -118,9 +118,12 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                   <Button
                     variant="outline"
                     className="w-full border-0 shadow-none justify-between sm:justify-start text-[#444444] bg-transparent font-normal text-base sm:text-xl md:text-2xl hover:bg-gray-50 transition-colors"
+                    asChild
                   >
-                    Download Brochure
-                    <Download className="w-5 h-5 sm:w-6 sm:h-6 text-[#CC3F27]" />
+                    <a href="/pdf/Shivheattech.pdf" download="Shivheattech-Brochure.pdf">
+                      Download Brochure
+                      <Download className="w-5 h-5 sm:w-6 sm:h-6 text-[#CC3F27]" />
+                    </a>
                   </Button>
                 </div>
               </Card>

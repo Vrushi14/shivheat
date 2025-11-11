@@ -160,9 +160,9 @@ export function Header() {
             whileHover={{ y: -2 }}
             transition={{ duration: 0.2 }}
           >
-            <Link href="/services" className={linkClasses("/services")}>
+            <div className={linkClasses("/services")}>
               Services
-            </Link>
+            </div>
             
             {/* Dropdown Menu */}
             <AnimatePresence>
