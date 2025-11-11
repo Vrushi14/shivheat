@@ -267,7 +267,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.6 }}
             viewport={{ once: true }}
           >
-            +91 81530 71978 // +91 81530 71978
+            +91 815 307 1978 // +91 927 430 4223 
           </motion.p>
           <motion.p 
             className="mt-3 text-[0.95rem] sm:text-[1rem] font-normal leading-relaxed"
@@ -301,8 +301,8 @@ export function Footer() {
             {[
               { href: "/", label: "Home" },
               { href: "/about", label: "About Us" },
-              { href: "/services", label: "Services" },
-              { href: "/product", label: "Product" },
+              { href: "/services/annealing", label: "Services" },
+              { href: "/products", label: "Product" },
               { href: "/steel-grades", label: "Steel Grades" },
               { href: "/contact", label: "Contact Us" }
             ].map((link, index) => (
