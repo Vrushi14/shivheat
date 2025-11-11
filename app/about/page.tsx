@@ -242,44 +242,44 @@ export default function AboutPage() {
         </motion.section>
 
         {/* Director */}
-        <motion.section
-          className="lg:py-20 md:py-16 sm:py-12 py-8 bg-[#f3f3f3]"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="container mx-auto lg:px-4 md:px-6 sm:px-8 px-4">
-            <div className="grid lg:grid-cols-2 md:grid-cols-1 sm:grid-cols-1 grid-cols-1 lg:gap-0 md:gap-8 sm:gap-6 gap-4 lg:items-start md:items-center sm:items-center  items-center">
-              <div className=" lg:h-[478px] lg:w-[478px] md:h-[400px] md:w-[400px] sm:h-[300px] sm:w-[300px] h-[250px] w-[250px] lg:mx-0 md:mx-auto sm:mx-auto mx-auto ">
-                <Image
-                  src="/images/about-profile.svg"
-                  alt="Jay Prakash Mishra"
-                  width={378}
-                  height={378}
-                  className="object-cover"
-                />
-              </div>
-              <div className="lg:px-4 md:px-0 sm:px-0 px-0 lg:mt-10 md:mt-0 sm:mt-0 mt-0 lg:text-left md:text-center sm:text-center text-center">
-                <h3 className="lg:text-[2rem] md:text-[1.75rem] sm:text-[1.5rem] text-[1.25rem] font-bold text-[#000000] font-helvetica-neue">
-                  Jay Prakash Mishra
-                </h3>
-                <p className="lg:text-2xl md:text-xl sm:text-lg text-base mt-1 text-[#000000] font-medium">
-                  Company Director
-                </p>
-                <p className="text-[#444444] lg:text-2xl md:text-xl sm:text-lg text-base font-light lg:mt-6 md:mt-4 sm:mt-4 mt-3 lg:leading-snug md:leading-relaxed sm:leading-relaxed leading-relaxed lg:max-w-none md:max-w-2xl sm:max-w-lg max-w-sm lg:mx-0 md:mx-auto sm:mx-auto mx-auto">
-                  Under the visionary leadership of Mr. Jay Prakash Mishra, our
-                  Director, the company has harnessed state-of-the-art
-                  technologies and imported equipment to offer unparalleled
-                  solutions. With decades of expertise and a passion for
-                  innovation, he has pioneered the integration of cutting edge
-                  Vacuum Heat Treatment technology into the company's core
-                  operations.
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.section>
+      <motion.section
+  className="lg:py-20 md:py-16 sm:py-12 py-8 bg-[#f3f3f3]"
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, margin: "-100px" }}
+  transition={{ duration: 0.6 }}
+>
+  <div className="container lg:max-w-6xl mx-auto lg:px-4 md:px-6 sm:px-8 px-4">
+    <div className="flex lg:flex-row md:flex-col sm:flex-col flex-col justify-center lg:gap-10 md:gap-8 sm:gap-6 gap-4 lg:items-start md:items-center sm:items-center items-center">
+      <div className="lg:h-[408px] lg:w-[408px] md:h-[400px] md:w-[400px] sm:h-[300px] sm:w-[300px] h-[250px] w-[250px] lg:mx-0 md:mx-auto sm:mx-auto mx-auto flex-shrink-0">
+        <Image
+          src="/images/about-profile.jpg"
+          alt="Jay Prakash Mishra"
+          width={408}
+          height={408}
+          className=" w-full h-full"
+        />
+      </div>
+      <div className="lg:px-4 md:px-0 sm:px-0 px-0 lg:mt-10 md:mt-0 sm:mt-0 mt-0 lg:text-left md:text-center sm:text-center text-center">
+        <h3 className="lg:text-[2rem] md:text-[1.75rem] sm:text-[1.5rem] text-[1.25rem] font-bold text-[#000000] font-helvetica-neue">
+          Jay Prakash Mishra
+        </h3>
+        <p className="lg:text-2xl md:text-xl sm:text-lg text-base mt-1 text-[#000000] font-medium">
+          Company Director
+        </p>
+        <p className="text-[#444444] lg:text-2xl md:text-xl sm:text-lg text-base font-light lg:mt-6 md:mt-4 sm:mt-4 mt-3 lg:leading-snug md:leading-relaxed sm:leading-relaxed leading-relaxed lg:max-w-none md:max-w-2xl sm:max-w-lg max-w-sm lg:mx-0 md:mx-auto sm:mx-auto mx-auto">
+          Under the visionary leadership of Mr. Jay Prakash Mishra, our
+          Director, the company has harnessed state-of-the-art
+          technologies and imported equipment to offer unparalleled
+          solutions. With decades of expertise and a passion for
+          innovation, he has pioneered the integration of cutting edge
+          Vacuum Heat Treatment technology into the company's core
+          operations.
+        </p>
+      </div>
+    </div>
+  </div>
+</motion.section>
 
         {/* Infrastructure */}
         <motion.section
