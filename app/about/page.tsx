@@ -255,8 +255,8 @@ export default function AboutPage() {
                 <Image
                   src="/images/about-profile.svg"
                   alt="Jay Prakash Mishra"
-                  width={478}
-                  height={478}
+                  width={378}
+                  height={378}
                   className="object-cover"
                 />
               </div>
@@ -313,7 +313,7 @@ export default function AboutPage() {
               With Vacuum Heat Treatment technology at the heart of our
               services, we ensure:
             </p>
-            <div className="mt-4 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm md:text-[1rem] text-[#444444]">
+            <div className="mt-4 flex flex-col sm:flex-row  items-center justify-center gap-4 sm:gap-6 text-sm md:text-[0.9rem] text-[#444444]">
               <span className="inline-flex items-center gap-2 text-center sm:text-left">
                 Energy-efficient, eco-friendly vacuum furnaces
               </span>
