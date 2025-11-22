@@ -318,11 +318,11 @@ export default function AboutPage() {
                 Energy-efficient, eco-friendly vacuum furnaces
               </span>
               <span className="inline-flex items-center gap-3 sm:gap-6 text-center sm:text-left">
-                <span className="h-3 w-[3px] bg-[#CC3F27]" />
+                <span className="h-4 w-[2.8px] bg-[#CC3F27]" />
                 Advanced automation systems
               </span>
               <span className="inline-flex items-center gap-3 sm:gap-6 text-center sm:text-left">
-                <span className="h-3 w-[3px] bg-[#CC3F27]" />
+                <span className="h-4 w-[3px] bg-[#CC3F27]" />
                 Imported high-performance equipment
               </span>
             </div>

@@ -32,11 +32,11 @@ const industries = [
   {
     name: "DEFENSE",
     title: "Reliability Forged for Critical Missions",
-    image: "/electronics.svg",
+    image: "/fjet.jpg",
     alt: "Heavy engineering components",
     description:
-      "In defence manufacturing, strength and consistency save lives. Our vacuum hardening and tempering techniques fortify mechanical assemblies and weapon components against fatigue, ensuring dependable operation in high-stress conditions.",
-    question: "What defence parts can be heat treated?",
+      "In defense manufacturing, strength and consistency save lives. Our vacuum hardening and tempering techniques fortify mechanical assemblies and weapon components against fatigue, ensuring dependable operation in high-stress conditions.",
+    question: "What defense parts can be heat treated?",
     answer:
       "Weapon components, armour fittings, and mechanical linkages are treated to achieve military-grade strength and endurance.",
   },
