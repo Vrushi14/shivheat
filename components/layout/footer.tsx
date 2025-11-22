@@ -155,7 +155,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            Shiv Heat tech Bharat Pvt Ltd is a leading provider of precision heat
+            Shiv Heat Tech Bharat Pvt. Ltd. is a leading provider of precision heat
             treatment services, serving industries like automotive, aerospace,
             railways, and heavy engineering. With advanced technology and a
             commitment to quality, we deliver metallurgical excellence at every
@@ -257,7 +257,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.5 }}
             viewport={{ once: true }}
           >
-            Plot No70, Savli GIDC, Manjusar, <br />
+            Plot No 70, Savli GIDC, Manjusar, <br />
             Vadodara - 391775
           </motion.p>
           <motion.p 
@@ -338,7 +338,7 @@ export function Footer() {
           transition={{ duration: 0.5, delay: 0.9 }}
           viewport={{ once: true }}
         >
-          Copyright © 2025 Shiv Heat tech Bharat Pvt Ltd. All Rights Reserved
+          Copyright © 2025 Shiv Heat Tech Bharat Pvt Ltd. All Rights Reserved
         </motion.p>
         <p className="mt-2 md:mt-0 text-center md:text-right w-full md:w-auto">
           Design and Developed by{" "}

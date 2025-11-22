@@ -172,7 +172,7 @@ export default function ProductsPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            Shiv Heat-Tech (Bharat) Pvt Ltd
+            Shiv Heat-Tech (Bharat) Pvt. Ltd.
           </motion.h2>
           <motion.p 
             className="text-[#444444] text-base md:text-lg leading-relaxed mb-6"
@@ -183,7 +183,7 @@ export default function ProductsPage() {
           >
             We are specialized in a wide range of vacuum heat treatment processes that helps to enhance the mechanical
             properties of metals. All processes adhere to relevant international standards, ensuring superior quality
-            and performance. Shiv Heat-Tech (Bharat) Pvt Ltd also caters to a diverse range of unique & specialized
+            and performance. Shiv Heat-Tech (Bharat) Pvt. Ltd. also caters to a diverse range of unique & specialized
             products that demand precision and expertise in vacuum heat treatment such as:
           </motion.p>
         </div>

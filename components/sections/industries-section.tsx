@@ -13,10 +13,10 @@ const industries = [
     image: "/aerospace.svg",
     alt: "Automotive components",
     description:
-      "We offer advanced heat treatment services for automotive parts such as gears, shafts, and fasteners to enhance durability, wear resistance, and fatigue life. Trusted by OEMs and tier-one suppliers across the Indian automotive industry.",
-    question: "What automotive parts can be heat treated?",
+      "Aerospace components operate under extreme stress and temperature. Our controlled vacuum hardening and stress-relieving processes deliver consistent mechanical stability and fatigue strength for turbine blades, shafts, and high-performance alloys.",
+    question: "What aerospace parts undergo heat treatment?",
     answer:
-      "We specialize in hardening components such as camshafts, differential gears, drive shafts to meet performance demands.",
+      "We process fasteners, turbine blades, and structural components to ensure strength, precision, and reliability at high altitudes.",
   },
   {
     name: "ELECTRONICS",
@@ -52,7 +52,7 @@ const industries = [
       "Ploughshares, blades, and transmission parts benefit from heat treatment that extends service life and improves strength.",
   },
   {
-    name: "AUTOMATIVE",
+    name: "AUTOMOTIVE",
     title: "Performance That Drives Industry Forward",
     image: "/automative.svg",
     alt: "Oil and gas industry",
@@ -64,7 +64,7 @@ const industries = [
   },
   {
     name: "NUCLEAR AND SPACE",
-    title: "Precision for the Most Demanding Environments",
+    title: "",
     image: "/nuclear-and-space.svg",
     alt: "Oil and gas industry",
     description:
@@ -82,7 +82,7 @@ const industries = [
       "From hand tools to appliance components, precision vacuum heat treatment enhances wear resistance, strength, and surface finish—helping consumer products last longer and perform better. Our expertise ensures consistent results for high-volume production and specialty parts alike.",
     question: "Which consumer goods components benefit from heat treatment?",
     answer:
-      "Blades, fasteners, and appliance fittings gain superior hardness, edge retention, and corrosion resistance through our vacuum processes.",
+      "Blades, fasteners, and appliance fittings attain superior hardness, edge retention, and corrosion resistance through our vacuum processes.",
   },
   {
     name: "MEDICAL",
@@ -139,7 +139,7 @@ export function IndustriesSection() {
             Shaping the Core of Critical Components
           </h2>
           <p className="text-[#666666] max-w-2xl sm:max-w-4xl text-sm sm:text-lg mx-auto">
-            Shiv Heat tech Bharat Pvt Ltd provides solutions to leading
+            Shiv Heat Tech Bharat Pvt. Ltd. provides solutions to leading
             manufacturers across sectors such as:
           </p>
         </div>

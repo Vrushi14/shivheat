@@ -83,7 +83,7 @@ export function Header() {
               height={20}
               className="w-5 h-5 text-[#cc3f27] object-cover"
             />
-            <span>+91 81530 71978</span>
+            <span>+91 815 307 1978</span>
           </motion.div>
           <motion.div 
             className="flex items-center gap-2 lg:gap-4"

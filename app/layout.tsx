@@ -3,7 +3,7 @@ import "./globals.css";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "Shiv heat tech",
+  title: "Shiv Heat Tech",
   description: "Created",
   generator: "v0.app",
 };

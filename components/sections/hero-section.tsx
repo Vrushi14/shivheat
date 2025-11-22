@@ -108,7 +108,7 @@ export function HeroSection() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 1.3 }}
           >
-            Delivering advanced heat treatment solutions engineered
+            We deliver advanced heat treatment solutions engineered
             <br className="hidden md:block" />
             for strength, consistency, and reliability.
           </motion.p>

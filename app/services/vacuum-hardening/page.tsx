@@ -7,7 +7,7 @@ const vacuumHardeningData = {
   banner: "/hardening-banner.jpg",
   subtitle: "High-Precision, Clean Heat Treatment",
   description:
-    "At Shiv Heat-Tech (Bharat) Pvt. Ltd., we understand that when it comes to critical components, there's no room for compromise. Our vacuum hardening services are designed to deliver exceptional hardness, durability, and dimensional accuracy—without affecting the surface quality of your parts.",
+    "At Shiv Heat-Tech (Bharat) Pvt. Ltd. we understand that when it comes to critical components, there's no room for compromise. Our vacuum hardening services are designed to deliver exceptional hardness, durability, and dimensional accuracy—without affecting the surface quality of your parts.",
   additionalInfo:
     "Whether you're manufacturing high-performance tools or precision parts for aerospace, automotive, or medical applications, we're here to help you get the results you need—consistently and reliably.",
   processTitle: "What Is Vacuum Hardening?",

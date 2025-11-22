@@ -122,7 +122,7 @@ export default function AboutPage() {
             </div>
             <div className="lg:mt-5 md:mt-0 sm:mt-0 mt-0 col-span-1 lg:px-0 md:px-8 sm:px-6 px-4">
               <h2 className="text-[1.3rem] lg:text-[45px] md:text-[36px] sm:text-[28px] font-helvetica font-bold text-[#000000] lg:text-left md:text-center sm:text-center text-center">
-                Shiv Heat-Tech (Bharat) Pvt Ltd
+                Shiv Heat-Tech (Bharat) Pvt. Ltd.
               </h2>
               <p className="text-lg lg:text-[32px] md:text-[24px] sm:text-[20px] text-[18px] lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] leading-[1.4rem] lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none font-helvetica font-light tracking-wide text-[#000000] font-helvetica-neue lg:text-left md:text-center sm:text-center text-center">
                 "Innovative Solutions in Vacuum Heat Treatment Technology"
@@ -130,7 +130,7 @@ export default function AboutPage() {
               <div className="space-y-4 lg:leading-[2rem] md:leading-[1.8rem] sm:leading-[1.6rem] leading-[1.4rem] mt-4 lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] text-[#444444] font-helvetica">
                 <p className="lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:text-left md:text-justify sm:text-justify text-justify">
                   Nestled in the industrial hub of Vadodara, Gujarat, Shiv
-                  Heat-Tech (Bharat) Pvt Ltd stands as a trailblazer in the
+                  Heat-Tech (Bharat) Pvt. Ltd. stands as a trailblazer in the
                   Vacuum Heat Treatment Industry. With an unwavering focus on
                   quality and innovation, we adhere strictly to international
                   standards and robust testing protocols, delivering services

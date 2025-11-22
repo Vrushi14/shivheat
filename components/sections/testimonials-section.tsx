@@ -172,12 +172,12 @@ const testimonials = [
   {
     id: 1,
     name: "Ravi Patel",
-    role: "Head of Operations, Tandem Pvt Ltd.",
+    role: "Head of Operations, Tandem Pvt. Ltd.",
     avatar: "/testimonial-avatar.png",
     logo: "/tandem-logo.png",
     quote: "Exceptional quality and reliability every time.",
     feedback:
-      "We’ve been working with Shiv Heat Tech for over five years, and their consistency in quality and turnaround time is unmatched. Their vacuum hardening and stress-relieving services have significantly improved the performance of our precision components. A truly dependable partner in our supply chain.",
+      "We’ve been working with Shiv Heat Tech for over five years, and their consistency in quality and turnaround time is unmatched. Their vacuum hardening and stress-relieving services have significantly improved the performance of our precision components, making them a truly dependable partner in our supply chain.",
   },
   {
     id: 2,
@@ -202,7 +202,7 @@ const testimonials = [
   {
     id: 4,
     name: "Priya Verma",
-    role: "Director, EngiWorks Pvt Ltd.",
+    role: "Director, EngiWorks Pvt. Ltd.",
     avatar: "/testimonial-avatar.png",
     logo: "/tandem-logo.png",
     quote: "Game-changing expertise.",

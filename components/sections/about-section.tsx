@@ -108,7 +108,7 @@ export function AboutSection() {
           {/* Content - Scrollable */}
           <div>
             <div className="text-xs sm:text-sm border-l-[#cc3f27] border-y-0 border-r-0 px-2 border-[0.3rem] text-black font-bold mb-2">
-              ABOUT SHIV HEAT TECH BHARAT PVT LTD
+              ABOUT SHIV HEAT TECH BHARAT PVT. LTD.
             </div>
 
             <h2 className="font-bold text-gray-900 mb-4 sm:mb-6 tracking-normal 
@@ -120,10 +120,10 @@ export function AboutSection() {
             </h2>
 
             <p className="text-[#444444] text-sm sm:text-base mb-6 leading-relaxed">
-              With over two decades of excellence, Shiv Heat Tech Bharat Pvt Ltd
-              is a trusted name in the field of metallurgical and heat treatment.
-              Based in Gujarat, we specialize in providing premium quality
-              Vacuum Heat Treatment, process and services across industries – 
+              With over two decades of excellence, Shiv Heat Tech Bharat Pvt. Ltd.
+              is a trusted name in the field of metallurgy and heat treatment.
+              Based in Gujarat, we specialize in providing premium-quality
+              vacuum heat treatment processes and services across industries – 
               from automotive and aerospace to defence and heavy engineering.
             </p>
 
@@ -136,8 +136,8 @@ export function AboutSection() {
                   "State-of-the-art facilities",
                   "ISO certified processes",
                   "Skilled technical team",
-                  "Quick turnaround and reliable delivery",
-                  "Tailored solutions for diverse steel grades and components",
+                  "Quick turnaround and reliable delivery times",
+                  "Tailored solutions for a diverse range of steel grades and components",
                 ].map((item, idx) => (
                   <li 
                     key={idx} 

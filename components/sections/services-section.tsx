@@ -176,11 +176,11 @@ const servicesData = {
     title: "Vacuum Hardening",
     subtitle: "High-Precision, Clean Heat Treatment",
     description:
-      "Enhance wear resistance and dimensional accuracy with our advanced vacuum hardening process. Ideal for high-precision parts, this treatment delivers uniform hardness without oxidation – perfect for aerospace, die, and tool components.",
+      "Enhance wear resistance and dimensional accuracy with our advanced vacuum hardening process. Ideal for high-precision parts, this treatment delivers uniform hardness without oxidation–perfect for aerospace, die, and tool components.",
     benefits: [
       "No surface scaling or decarburization",
       "Minimal distortion, even in complex shapes",
-      "Ideal for low alloy tool steels",
+      "Ideal for low-alloy tool steels",
     ],
     image: "/hardening.svg",
     link: "/services/vacuum-hardening",
@@ -258,7 +258,7 @@ export function ServicesSection() {
               <div className="hidden lg:block bg-[#CC3F27] w-[0.05rem] h-[3rem]" />
               <p className="text-[#444444] max-w-lg text-base sm:text-lg leading-6">
                 We offer a full range of metallurgical services designed to
-                enhance durability, strength, and metallurgical integrity.
+                enhance durability, strength, and structural integrity.
               </p>
             </div>
           </div>
