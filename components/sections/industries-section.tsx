@@ -64,7 +64,7 @@ const industries = [
   },
   {
     name: "NUCLEAR AND SPACE",
-    title: "",
+    title: "Strength & Stability for Nuclear and Space Tools",
     image: "/nuclear-and-space.svg",
     alt: "Oil and gas industry",
     description:

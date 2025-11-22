@@ -111,7 +111,7 @@ export function Header() {
               height={20}
               className="w-5 h-5 text-[#cc3f27] object-cover"
             />
-            <span>Plot No70, Savli GIDC, Vadodara</span>
+            <span>Plot No 70, Savli GIDC, Vadodara</span>
           </motion.div>
         </motion.div>
 

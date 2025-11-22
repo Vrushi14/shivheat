@@ -148,7 +148,7 @@ export default function AboutPage() {
                 <p className="font-medium text-[#000000] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] lg:text-left md:text-center sm:text-center text-center">
                   Our State-of-the-Art Infrastructure includes:
                 </p>
-                <div className="py-4 flex flex-wrap lg:flex-row md:flex-col sm:flex-col flex-col lg:gap-8 md:gap-4 sm:gap-3 gap-3 lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none lg:items-center md:items-start sm:items-start items-start">
+                <div className="py-4 flex flex-wrap md:flex-col sm:flex-col flex-col lg:gap-2 md:gap-4 sm:gap-3 gap-3 lg:max-w-2xl md:max-w-none sm:max-w-none max-w-none  md:items-start sm:items-start items-start">
                   {[
                     "Energy-efficient, eco-friendly vacuum furnaces",
                     "Advanced automation systems",
@@ -158,7 +158,7 @@ export default function AboutPage() {
                       key={idx}
                       className="flex items-center md:items-start gap-3 lg:w-auto md:w-full sm:w-full w-full"
                     >
-                      <div className="w-[3px] lg:h-8 md:h-6 sm:h-6 h-6 bg-[#CC3F27] mt-1 flex-shrink-0" />
+                      <div className="w-[3px] lg:h-5 md:h-6 sm:h-6 h-6 bg-[#CC3F27] mt-1 flex-shrink-0" />
                       <span className="text-[#444444] lg:text-[1rem] md:text-[0.95rem] sm:text-[0.9rem] text-[0.85rem] font-light leading-tight">
                         {item}
                       </span>
@@ -313,16 +313,16 @@ export default function AboutPage() {
               With Vacuum Heat Treatment technology at the heart of our
               services, we ensure:
             </p>
-            <div className="mt-4 flex flex-col sm:flex-row  items-center justify-center gap-4 sm:gap-6 text-sm md:text-[0.9rem] text-[#444444]">
+            <div className="mt-4 flex flex-col items-center justify-center gap-4 sm:gap-6 text-sm md:text-[0.9rem] text-[#444444]">
               <span className="inline-flex items-center gap-2 text-center sm:text-left">
                 Energy-efficient, eco-friendly vacuum furnaces
               </span>
               <span className="inline-flex items-center gap-3 sm:gap-6 text-center sm:text-left">
-                <span className="h-4 w-[3px] bg-[#CC3F27]" />
+                <span className="h-3 w-[3px] bg-[#CC3F27]" />
                 Advanced automation systems
               </span>
               <span className="inline-flex items-center gap-3 sm:gap-6 text-center sm:text-left">
-                <span className="h-4 w-[3px] bg-[#CC3F27]" />
+                <span className="h-3 w-[3px] bg-[#CC3F27]" />
                 Imported high-performance equipment
               </span>
             </div>

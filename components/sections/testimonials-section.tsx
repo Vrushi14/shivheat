@@ -287,13 +287,13 @@ export function TestimonialsSection() {
                             
                             <p className="text-xs sm:text-sm text-[#666666]">{t.role}</p>
                           </div>
-                          <Image
+                          {/* <Image
                             src={t.logo}
                             alt="logo"
                             width={70}
                             height={20}
                             className="mx-auto sm:mx-0"
-                          />
+                          /> */}
                         </div>
 
                         <blockquote className="text-base sm:text-lg pt-2 sm:pt-4 font-medium text-[#060606] mb-3 sm:mb-4">
