@@ -41,7 +41,7 @@ const annealingData = {
     {
       question: "What are the different types of annealing processes?",
       answer:
-        "We offer full annealing (complete softening), process annealing (partial softening for cold-worked materials), spheroidizing (for maximum softness), and stress relief annealing. Each type is selected based on your specific material and application requirements.",
+        "We offer full annealing (complete softening), spheroidizing (for maximum softness), and stress relief annealing. Each type is selected based on your specific material and application requirements.",
     },
     {
       question: "How does annealing improve machinability?",
@@ -51,7 +51,7 @@ const annealingData = {
     {
       question: "What materials can be annealed?",
       answer:
-        "We can anneal carbon steels, alloy steels, tool steels, and stainless steels. The specific annealing parameters are adjusted based on the material composition and desired final properties.",
+        "We can anneal, alloy steels, tool steels, and stainless steels. The specific annealing parameters are adjusted based on the material composition and desired final properties.",
     },
     {
       question: "When should annealing be performed in the manufacturing process?",
@@ -81,7 +81,7 @@ const annealingData = {
     {
       question: "Is annealing reversible, and can parts be hardened later?",
       answer:
-        "Yes, annealing is completely reversible. Annealed parts can be subsequently hardened and tempered to achieve the desired final properties. This makes annealing an excellent intermediate treatment in multi-step processing.",
+        "Yes, annealing is completely reversible. Annealed parts can be subsequently hardened and tempered to achieve the desired final properties. Rather regarding is not recoverable.",
     },
   ],
 }

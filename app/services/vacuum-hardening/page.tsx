@@ -31,56 +31,56 @@ const vacuumHardeningData = {
     "Medical and surgical tool manufacturers",
     "General engineering and precision industries",
   ],
-   faqs: [
+  faqs: [
     {
-      question: "What is annealing and what does it achieve?",
+      question: "What is vacuum hardening and how does it work?",
       answer:
-        "Annealing is a heat treatment process that softens steel by heating it above the critical temperature and cooling slowly. It improves ductility, reduces hardness, relieves stresses, and refines the grain structure for better machinability and formability.",
+        "Vacuum hardening is a heat treatment process where steel components are heated in a vacuum furnace to a high temperature (austenitizing), then rapidly cooled using high-pressure inert gas. This process improves hardness, strength, and wear resistance while keeping the surface clean and oxidation-free.",
     },
     {
-      question: "What are the different types of annealing processes?",
+      question: "What are the advantages of vacuum hardening over conventional hardening?",
       answer:
-        "We offer full annealing (complete softening), process annealing (partial softening for cold-worked materials), spheroidizing (for maximum softness), and stress relief annealing. Each type is selected based on your specific material and application requirements.",
+        "Vacuum hardening offers several advantages:\n• No surface oxidation or scaling\n• Minimal distortion in parts\n• High precision and consistency\n• Clean, bright surface finish\n• Environmentally friendly, with no oil or salt residue",
     },
     {
-      question: "How does annealing improve machinability?",
+      question: "Which materials can be vacuum hardened?",
       answer:
-        "Annealing reduces hardness and creates a uniform, soft microstructure that cuts more easily. This results in longer tool life, better surface finishes, reduced cutting forces, and improved chip formation during machining operations.",
+        "Common materials that respond well to vacuum hardening include:\n• Tool steels (e.g., D2, H13, M2)\n• Low Alloyed tool steels\n• Martensitic stainless steels (e.g., 420, 440C)\n• Custom or proprietary grades (subject to testing)",
     },
     {
-      question: "What materials can be annealed?",
+      question: "Is vacuum hardening suitable for high-precision components?",
       answer:
-        "We can anneal carbon steels, alloy steels, tool steels, and stainless steels. The specific annealing parameters are adjusted based on the material composition and desired final properties.",
+        "Yes. Vacuum hardening is ideal for precision components due to its controlled environment and minimal distortion. It’s often used for tools, dies, aerospace parts, and medical equipment where accuracy is critical.",
     },
     {
-      question: "When should annealing be performed in the manufacturing process?",
+      question: "Will vacuum hardening affect the surface finish of my components?",
       answer:
-        "Annealing is typically performed before machining to improve machinability, after cold working to restore ductility, or as an intermediate step between forming operations to prevent cracking and improve formability.",
+        "This depends on the crop section and the design of the Dies and Moulds. One of the key benefits of vacuum hardening is that it preserves a clean, bright surface. There's no oxidation, decarburization, or scaling—making it perfect for components that require excellent surface appearance.",
     },
     {
-      question: "How long does the annealing process take?",
+      question: "How do I know if my part is suitable for vacuum hardening?",
       answer:
-        "Annealing cycles vary from 4-24 hours depending on material type, section thickness, and annealing type. Full annealing requires longer cycles than process annealing, and thicker sections need extended heating and cooling times.",
+        "If your component is made from a hard enable alloy or tool steel and requires high surface quality and dimensional accuracy, it’s likely a good candidate. Our experts at Shiv Heat-Tech can evaluate your material and application to confirm suitability.",
     },
     {
-      question: "Will annealing affect the surface finish of my parts?",
+      question: "What industries benefit most from vacuum hardening?",
       answer:
-        "Our controlled atmosphere annealing prevents oxidation and decarburization, maintaining surface quality. Parts emerge with minimal surface changes and often improved surface condition compared to conventional annealing methods.",
+        "Vacuum hardening is widely used in:\n• Automotive\n• Aerospace and defense\n• Tool and die manufacturing\n• Medical devices\n• Precision machinery\nThese industries rely on high-performance parts with tight tolerances and wear resistance.",
     },
     {
-      question: "Can annealing remove work hardening from cold-formed parts?",
+      question: "What is the typical turnaround time for vacuum hardening services?",
       answer:
-        "Yes, process annealing is specifically designed to remove work hardening effects from cold forming, drawing, or bending operations. This restores ductility and allows for additional forming without cracking.",
+        "Turnaround time depends on job size and complexity, but we typically process standard jobs within 3–5 working days. Urgent jobs can be expedited upon request.",
     },
     {
-      question: "What hardness levels can be achieved through annealing?",
+      question: "Do you offer tempering or post-treatment services after vacuum hardening?",
       answer:
-        "Annealing can reduce hardness to the lowest possible levels for each material grade. Typical results range from 120-200 HB for carbon steels, with exact values depending on material composition and annealing type.",
+        "Yes. We offer full post-treatment services including:\n• Tempering (single or double cycle)\n• Cryogenic(Outsource) or sub-zero treatment\n• Stress relieving\n• Hardness testing and certification",
     },
     {
-      question: "Is annealing reversible, and can parts be hardened later?",
+      question: "Why should I choose Shiv Heat-Tech for vacuum hardening services?",
       answer:
-        "Yes, annealing is completely reversible. Annealed parts can be subsequently hardened and tempered to achieve the desired final properties. This makes annealing an excellent intermediate treatment in multi-step processing.",
+        "Shiv Heat-Tech (Bharat) Pvt. Ltd. offers:\n• Over 20 years of experience in heat treatment\n• Modern vacuum furnace technology\n• In-house quality control and metallurgical support\n• Fast turnaround and reliable, consistent results",
     },
   ],
 }

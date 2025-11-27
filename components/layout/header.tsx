@@ -29,10 +29,11 @@ export function Header() {
       : "lg:py-4 py-2 hover:text-[#c0392b] block";
 
   const services = [
-    { name: "Annealing", href: "/services/annealing" },
-    { name: "Stress Relieving", href: "/services/stress-relieving" },
+    
     { name: "Vacuum Hardening", href: "/services/vacuum-hardening" },
-    { name: "Vacuum Tempering", href: "/services/vacuum-tempering" }
+    { name: "Vacuum Tempering", href: "/services/vacuum-tempering" },
+    { name: "Stress Relieving", href: "/services/stress-relieving" },
+    { name: "Annealing", href: "/services/annealing" },
   ];
 
   return (
@@ -83,7 +84,10 @@ export function Header() {
               height={20}
               className="w-5 h-5 text-[#cc3f27] object-cover"
             />
+            <span>+91 927 430 4223</span>
+            <span>/</span>
             <span>+91 815 307 1978</span>
+
           </motion.div>
           <motion.div 
             className="flex items-center gap-2 lg:gap-4"

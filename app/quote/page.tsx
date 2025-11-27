@@ -182,9 +182,9 @@ export default function QuotePage() {
                   <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                     <div>
                       <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
-                        Weight /Pc (If Similar){" "}
-                        <span className="text-xs text-gray-500">
-                          Add up to 10 Pc
+                        Weight /Pc 
+                        <span className="text-xs ml-2 text-gray-500">
+                          ( If Similar )
                         </span>
                       </label>
                       <input
@@ -201,6 +201,9 @@ export default function QuotePage() {
                     <div>
                       <label className="block text-sm sm:text-base text-[#444444] font-bold mb-2">
                         Total Weight
+                         <span className="text-xs ml-2 text-gray-500">
+                          ( if job is not similar )
+                        </span>
                       </label>
                       <input
                         type="text"

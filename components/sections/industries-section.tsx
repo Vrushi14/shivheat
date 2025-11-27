@@ -13,7 +13,7 @@ const industries = [
     image: "/aerospace.svg",
     alt: "Automotive components",
     description:
-      "Aerospace components operate under extreme stress and temperature. Our controlled vacuum hardening and stress-relieving processes deliver consistent mechanical stability and fatigue strength for turbine blades, shafts, and high-performance alloys.",
+      "Aerospace components operate under extreme stress and temperature. Our controlled vacuum heat treatments and stress-relieving processes deliver consistent mechanical stability and fatigue strength for turbine blades, shafts, and high-performance alloys.",
     question: "What aerospace parts undergo heat treatment?",
     answer:
       "We process fasteners, turbine blades, and structural components to ensure strength, precision, and reliability at high altitudes.",
@@ -60,7 +60,7 @@ const industries = [
       "Automotive engineering relies on parts that endure friction, load, and time. Precision heat treatment improves wear resistance and fatigue life for gears, shafts, axles, and fasteners—ensuring consistent quality trusted by OEMs and tier-one suppliers across India.",
     question: "Which automotive parts are heat treated?",
     answer:
-      "Camshafts, differential gears, and crankshafts are processed for optimal hardness and long-term reliability.",
+      "Camshafts, Sheet Metal, Cutting, Pressing, Tooling, Stamping, Forging and Extrusion tools etc are processed for optimal hardness and long-term reliability.",
   },
   {
     name: "NUCLEAR AND SPACE",

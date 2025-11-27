@@ -264,7 +264,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                             exit={{ height: 0, opacity: 0 }}
                             transition={{ duration: 0.2, ease: "easeInOut" }}
                           >
-                            <p className="p-3 sm:p-4 font-normal text-sm sm:text-base text-[#000000]">
+                            <p className="p-3 sm:p-4 font-normal text-sm sm:text-base text-[#000000] whitespace-pre-line">
                               {faq.answer}
                             </p>
                           </motion.div>

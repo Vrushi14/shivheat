@@ -267,7 +267,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.6 }}
             viewport={{ once: true }}
           >
-            +91 815 307 1978 // +91 927 430 4223 
+          +91 927 430 4223 //  +91 815 307 1978 
           </motion.p>
           <motion.p 
             className="mt-3 text-[0.95rem] sm:text-[1rem] font-normal leading-relaxed"
@@ -276,7 +276,10 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.7 }}
             viewport={{ once: true }}
           >
-            sales@shivhealthtech.com
+            sales@shivheattech.com <br />
+            accounts@shivheattech.com <br />
+            info@shivheattech.com <br />
+            inquiry@shivheattech.com
           </motion.p>
         </motion.div>
 

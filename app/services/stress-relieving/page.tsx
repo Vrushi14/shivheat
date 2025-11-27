@@ -32,56 +32,36 @@ const stressRelievingData = {
     "Heavy machinery parts",
     "Structural steel components",
   ],
-   faqs: [
+  faqs: [
     {
-      question: "What is annealing and what does it achieve?",
+      question: "What is the typical temperature for stress relieving?",
       answer:
-        "Annealing is a heat treatment process that softens steel by heating it above the critical temperature and cooling slowly. It improves ductility, reduces hardness, relieves stresses, and refines the grain structure for better machinability and formability.",
+        "The temperature usually ranges from 550°C to 750°C, depending on the type of metal. Ideally its 650°C.",
     },
     {
-      question: "What are the different types of annealing processes?",
+      question: "Will stress relieving affect hardness or strength?",
       answer:
-        "We offer full annealing (complete softening), process annealing (partial softening for cold-worked materials), spheroidizing (for maximum softness), and stress relief annealing. Each type is selected based on your specific material and application requirements.",
+        "No. Unlike other heat treatments like hardening or annealing, stress relieving is designed to reduce internal stress without significantly changing the material's mechanical properties.",
     },
     {
-      question: "How does annealing improve machinability?",
+      question: "Which materials benefit most from stress relieving?",
       answer:
-        "Annealing reduces hardness and creates a uniform, soft microstructure that cuts more easily. This results in longer tool life, better surface finishes, reduced cutting forces, and improved chip formation during machining operations.",
+        "Welded structures, castings, forgings, and machined parts made from alloy steel, tool steel, and stainless steel and running dies which generates more stress during the production commonly undergo stress relieving.",
     },
     {
-      question: "What materials can be annealed?",
+      question: "Is it necessary after welding or machining?",
       answer:
-        "We can anneal carbon steels, alloy steels, tool steels, and stainless steels. The specific annealing parameters are adjusted based on the material composition and desired final properties.",
+        "Yes. Both welding and heavy machining introduce high levels of residual stress. Stress relieving is crucial to prevent distortion, cracking, or warping during service.",
     },
     {
-      question: "When should annealing be performed in the manufacturing process?",
+      question: "Can you handle large parts or bulk quantities?",
       answer:
-        "Annealing is typically performed before machining to improve machinability, after cold working to restore ductility, or as an intermediate step between forming operations to prevent cracking and improve formability.",
+        "Absolutely. Shiv Heat-Tech is equipped with large-capacity furnaces and experienced technicians to handle both small precision parts and large industrial components.",
     },
     {
-      question: "How long does the annealing process take?",
+      question: "What's the difference between normalizing and stress relieving?",
       answer:
-        "Annealing cycles vary from 4-24 hours depending on material type, section thickness, and annealing type. Full annealing requires longer cycles than process annealing, and thicker sections need extended heating and cooling times.",
-    },
-    {
-      question: "Will annealing affect the surface finish of my parts?",
-      answer:
-        "Our controlled atmosphere annealing prevents oxidation and decarburization, maintaining surface quality. Parts emerge with minimal surface changes and often improved surface condition compared to conventional annealing methods.",
-    },
-    {
-      question: "Can annealing remove work hardening from cold-formed parts?",
-      answer:
-        "Yes, process annealing is specifically designed to remove work hardening effects from cold forming, drawing, or bending operations. This restores ductility and allows for additional forming without cracking.",
-    },
-    {
-      question: "What hardness levels can be achieved through annealing?",
-      answer:
-        "Annealing can reduce hardness to the lowest possible levels for each material grade. Typical results range from 120-200 HB for carbon steels, with exact values depending on material composition and annealing type.",
-    },
-    {
-      question: "Is annealing reversible, and can parts be hardened later?",
-      answer:
-        "Yes, annealing is completely reversible. Annealed parts can be subsequently hardened and tempered to achieve the desired final properties. This makes annealing an excellent intermediate treatment in multi-step processing.",
+        "Normalizing changes the grain structure and mechanical properties of a metal, while stress relieving retains the original structure and just removes internal stresses.",
     },
   ],
 }

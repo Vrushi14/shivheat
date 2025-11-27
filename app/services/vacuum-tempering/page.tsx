@@ -32,56 +32,41 @@ const vacuumTemperingData = {
     "Industrial cutting tools",
     "Precision machinery parts",
   ],
-   faqs: [
+  faqs: [
     {
-      question: "What is annealing and what does it achieve?",
+      question: "What is the main purpose of vacuum tempering?",
       answer:
-        "Annealing is a heat treatment process that softens steel by heating it above the critical temperature and cooling slowly. It improves ductility, reduces hardness, relieves stresses, and refines the grain structure for better machinability and formability.",
+        "Vacuum tempering is primarily used to reduce brittleness and relieve internal stresses in hardened parts while preserving their surface integrity. It improves the overall toughness of the component.",
     },
     {
-      question: "What are the different types of annealing processes?",
+      question: "How is vacuum tempering different from conventional tempering?",
       answer:
-        "We offer full annealing (complete softening), process annealing (partial softening for cold-worked materials), spheroidizing (for maximum softness), and stress relief annealing. Each type is selected based on your specific material and application requirements.",
+        "Unlike conventional tempering, vacuum tempering is carried out in a controlled vacuum environment, which prevents oxidation, scaling, or discoloration. This ensures a clean, high-quality finish on precision parts.",
     },
     {
-      question: "How does annealing improve machinability?",
+      question: "What materials can be vacuum tempered?",
       answer:
-        "Annealing reduces hardness and creates a uniform, soft microstructure that cuts more easily. This results in longer tool life, better surface finishes, reduced cutting forces, and improved chip formation during machining operations.",
+        "Please referred for better understanding of grades we process. Typically, tool steels, high-speed steels, stainless steels, and aerospace alloys are best suited for vacuum tempering.",
     },
     {
-      question: "What materials can be annealed?",
+      question: "Can I temper my parts after vacuum hardening?",
       answer:
-        "We can anneal carbon steels, alloy steels, tool steels, and stainless steels. The specific annealing parameters are adjusted based on the material composition and desired final properties.",
+        "Absolutely. Vacuum tempering is a essential process to vacuum hardening. It refines hardness levels and enhances ductility for better performance.",
     },
     {
-      question: "When should annealing be performed in the manufacturing process?",
+      question: "How long does vacuum tempering take?",
       answer:
-        "Annealing is typically performed before machining to improve machinability, after cold working to restore ductility, or as an intermediate step between forming operations to prevent cracking and improve formability.",
+        "The duration depends on the material, size, and required tempering temperature.",
     },
     {
-      question: "How long does the annealing process take?",
+      question: "Will the part change dimensions after tempering?",
       answer:
-        "Annealing cycles vary from 4-24 hours depending on material type, section thickness, and annealing type. Full annealing requires longer cycles than process annealing, and thicker sections need extended heating and cooling times.",
+        "Minimal dimensional change occurs, but vacuum tempering is known for its excellent dimensional stability, especially when compared to air or oil tempering.",
     },
     {
-      question: "Will annealing affect the surface finish of my parts?",
+      question: "Is vacuum tempering suitable for high-precision parts?",
       answer:
-        "Our controlled atmosphere annealing prevents oxidation and decarburization, maintaining surface quality. Parts emerge with minimal surface changes and often improved surface condition compared to conventional annealing methods.",
-    },
-    {
-      question: "Can annealing remove work hardening from cold-formed parts?",
-      answer:
-        "Yes, process annealing is specifically designed to remove work hardening effects from cold forming, drawing, or bending operations. This restores ductility and allows for additional forming without cracking.",
-    },
-    {
-      question: "What hardness levels can be achieved through annealing?",
-      answer:
-        "Annealing can reduce hardness to the lowest possible levels for each material grade. Typical results range from 120-200 HB for carbon steels, with exact values depending on material composition and annealing type.",
-    },
-    {
-      question: "Is annealing reversible, and can parts be hardened later?",
-      answer:
-        "Yes, annealing is completely reversible. Annealed parts can be subsequently hardened and tempered to achieve the desired final properties. This makes annealing an excellent intermediate treatment in multi-step processing.",
+        "Yes, it is ideal for tight tolerance components such as gears, cutting tools, and aerospace parts, where surface finish and structural integrity are critical.",
     },
   ],
 }

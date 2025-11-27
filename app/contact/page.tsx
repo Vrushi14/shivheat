@@ -213,7 +213,7 @@ export default function ContactPage() {
               viewport={{ once: true }}
             >
               <motion.h2 
-                className="text-2xl sm:text-3xl md:text-[2.8125rem] font-bold text-[#000000] mb-6 sm:mb-8 leading-snug md:leading-tight"
+                className="text-xl sm:text-2xl md:text-[1.875rem] font-bold text-[#000000] mb-6 sm:mb-8 leading-snug md:leading-tight"
                 initial={{ y: 30, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
@@ -237,7 +237,7 @@ export default function ContactPage() {
                   },
                   {
                     title: "Email",
-                    content: "sales@shivheattech.com\nwww.shivheattech.com"
+                    content: "sales@shivheattech.com\naccounts@shivheattech.com\ninfo@shivheattech.com\ninquiry@shivheattech.com\nwww.shivheattech.com"
                   }
                 ].map((item, index) => (
                   <motion.div
@@ -248,39 +248,48 @@ export default function ContactPage() {
                     viewport={{ once: true }}
                     whileHover={{ x: 5 }}
                   >
-                    <h3 className="text-xl sm:text-2xl md:text-[2rem] font-bold text-[#000000] mb-2 sm:mb-4">
+                    <h3 className="text-lg sm:text-xl md:text-[1.25rem] font-bold text-[#000000] mb-2 sm:mb-4">
                       {item.title}
                     </h3>
                     {item.title === "Email" ? (
                       <div>
-                        <p className="text-base sm:text-xl md:text-[2rem] text-[#CC3F27] font-normal mb-1">
+                        <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal mb-1">
                           sales@shivheattech.com
                         </p>
-                        <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                        <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal mb-1">
+                          accounts@shivheattech.com
+                        </p>
+                        <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal mb-1">
+                          info@shivheattech.com
+                        </p>
+                        <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal mb-1">
+                          inquiry@shivheattech.com
+                        </p>
+                        <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal">
                           www.shivheattech.com
                         </p>
                       </div>
                     ) : item.title === "Phone" ? (
                       <div className="space-y-3">
                         <div>
-                          <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                          <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal">
                             {item.content1}
                           </p>
-                          <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                          <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal">
                             {item.content2}
                           </p>
                         </div>
                         <div>
-                          <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                          <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal">
                             {item.content3}
                           </p>
-                          <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal">
+                          <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal">
                             {item.content4}
                           </p>
                         </div>
                       </div>
                     ) : (
-                      <p className="text-base sm:text-xl md:text-[2rem] text-[#000000] font-normal mb-4 sm:mb-6 whitespace-pre-line">
+                      <p className="text-sm sm:text-base md:text-[1rem] text-[#000000] font-normal mb-4 sm:mb-6 whitespace-pre-line">
                         {item.content}
                       </p>
                     )}
