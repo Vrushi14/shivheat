@@ -425,7 +425,24 @@ export default function ContactPage() {
             </motion.div>
           </div>
 
-          {/* Map / Placeholder */}
+          {/* Map Section */}
+          <motion.div 
+            className="mt-12 sm:mt-16 md:mt-20"
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            viewport={{ once: true }}
+          >
+           <iframe src="https://www.google.com/maps/embed?pb=!1m23!1m12!1m3!1d118052.56464122456!2d73.12249297522015!3d22.385979334018575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m8!3e0!4m0!4m5!1s0x395fcdeb7f791de3%3A0x1757471f9c28baf5!2sShiv%20Heat-Tech%20(Bharat)%20Pvt.%20Ltd.!3m2!1d22.446151699999998!2d73.2191983!5e0!3m2!1sen!2sin!4v1764334422061!5m2!1sen!2sin"
+              width="100%"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full rounded-lg shadow-md"
+            />
+          </motion.div>
          
         </div>
       </motion.div>
