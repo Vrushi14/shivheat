@@ -307,6 +307,7 @@ export function Footer() {
               { href: "/services/annealing", label: "Services" },
               { href: "/products", label: "Product" },
               { href: "/steel-grades", label: "Steel Grades" },
+              { href: "/blog", label: "Blog" },
               { href: "/contact", label: "Contact Us" }
             ].map((link, index) => (
               <motion.li

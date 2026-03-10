@@ -203,6 +203,11 @@ export function Header() {
             </Link>
           </motion.div>
           <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
+            <Link href="/blog" className={linkClasses("/blog")}>
+              Blog
+            </Link>
+          </motion.div>
+          <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
             <Link href="/contact" className={linkClasses("/contact")}>
               Contact Us
             </Link>
@@ -315,6 +320,7 @@ export function Header() {
               {[
                 { href: "/products", label: "Product" },
                 { href: "/steel-grades", label: "Steel Grades" },
+                { href: "/blog", label: "Blog" },
                 { href: "/contact", label: "Contact Us" },
                 { href: "/quote", label: "Request a Quote" }
               ].map((item) => (
